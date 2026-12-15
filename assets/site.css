@@ -308,6 +308,79 @@ a:hover .go::after,.go:hover::after{transform:translateX(3px)}
 @keyframes dc-breathe{0%,100%{scale:1;rotate:0deg}50%{scale:1.05;rotate:3deg}}
 @keyframes dc-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
 /* scene-dc: end */
+/* scene-bw: start */
+.scene-bw .bw-grey,.scene-bw .bw-color,.scene-bw .bw-left,.scene-bw .bw-srig{position:absolute;inset:0}
+.scene-bw .bw-grey,.scene-bw .bw-left{filter:grayscale(1)}
+.scene-bw .bw-grey{opacity:0}
+.scene-bw .bw-talk,.scene-bw .bw-talk-head,.scene-bw .bw-slip,.scene-bw .bw-strug-cry{opacity:0}
+.scene-bw .bw-sp,.scene-bw .bw-badge,.scene-bw .bw-flash,.scene-bw .bw-flash-in,.scene-bw .bw-caption{transform-origin:50% 50%}
+.scene-bw .bw-paper{transform-origin:50% 0}
+.scene-bw .bw-report{transform-origin:50% 100%}
+/* the homepage card: the scene sits in a link, its pause button just outside it */
+.tools>li.scene-host>a.tool{display:flex}
+.tools>li.scene-host .scene-toggle{transition:translate .2s ease}
+.tools>li.scene-host:hover .scene-toggle{translate:0 -4px}
+
+/* armed: the moment before the intro, all black and white */
+.scene-bw.armed .bw-grey{opacity:1}
+.scene-bw.armed .bw-color{clip-path:circle(0% at var(--fx) var(--fy))}
+.scene-bw.armed .bw-talk,.scene-bw.armed .bw-talk-head,.scene-bw.armed .bw-slip,.scene-bw.armed .bw-strug-cry{opacity:1}
+.scene-bw.armed .bw-smug,.scene-bw.armed .bw-smug-head,.scene-bw.armed .bw-strug-yell{opacity:0}
+.scene-bw.armed .bw-report{translate:0 var(--up)}
+.scene-bw.armed .bw-bubble,.scene-bw.armed .bw-sp,.scene-bw.armed .bw-badge,.scene-bw.armed .bw-flash,.scene-bw.armed .bw-flash-in,.scene-bw.armed .bw-caption{scale:0}
+
+/* the intro, once */
+.scene-bw.play .bw-srig{animation:bw-fret .32s ease-in-out 0s 6}
+.scene-bw.play .bw-strug-cry{animation:bw-off .01s steps(1) .85s both}
+.scene-bw.play .bw-strug-yell{animation:bw-on .01s steps(1) .85s both,bw-shout .5s ease-in-out .85s 2}
+.scene-bw.play .bw-paper{animation:bw-flutter 1.6s ease-in-out var(--d) infinite}
+.scene-bw.play .bw-bubble{animation:bw-pop .35s cubic-bezier(.3,1.7,.5,1) .85s both,bw-shout .5s ease-in-out 1.2s}
+.scene-bw.play .bw-caption{animation:bw-slam .45s cubic-bezier(.2,1.35,.45,1) 1.45s both}
+.scene-bw.play .bw-flash{animation:bw-pop .4s cubic-bezier(.3,1.7,.5,1) 2.15s both}
+.scene-bw.play .bw-flash-in{animation:bw-pop .4s cubic-bezier(.3,1.7,.5,1) 2.25s both}
+.scene-bw.play .bw-color{animation:bw-flood .8s cubic-bezier(.5,0,.8,.6) 2.3s both}
+.scene-bw.play .bw-grey{animation:bw-off .01s steps(1) 3.15s both}
+.scene-bw.play .bw-slip{animation:bw-drop .45s cubic-bezier(.5,0,.9,.5) 3.1s both}
+.scene-bw.play .bw-toaster-front,.scene-bw.play .bw-toaster-back{animation:bw-rattle .42s linear 3.5s both}
+.scene-bw.play .bw-report{animation:bw-rise .5s cubic-bezier(.2,1.7,.45,1) 3.86s both}
+.scene-bw.play .bw-talk,.scene-bw.play .bw-talk-head{animation:bw-off .01s steps(1) 4.4s both}
+.scene-bw.play .bw-smug,.scene-bw.play .bw-smug-head{animation:bw-swapin .4s cubic-bezier(.3,1.5,.5,1) 4.4s both}
+.scene-bw.play .bw-sp{animation:bw-pop .4s cubic-bezier(.3,1.6,.5,1) calc(4.45s + var(--d)) both}
+.scene-bw.play .bw-badge{animation:bw-stamp .45s cubic-bezier(.3,1.7,.5,1) 4.65s both}
+
+/* then small idle loops */
+.scene-bw.idle .bw-paper{animation:bw-flutter 2.6s ease-in-out var(--d) infinite}
+.scene-bw.idle .bw-srig{animation:bw-fidget 4s ease-in-out infinite}
+.scene-bw.idle .bw-strug-yell{animation:bw-shout 4s ease-in-out 1s infinite}
+.scene-bw.idle .bw-bubble{animation:bw-shout 4s ease-in-out 1s infinite}
+.scene-bw.idle .bw-badge{animation:bw-wobble 2.8s ease-in-out infinite}
+.scene-bw.idle .bw-flash{animation:bw-spin 9s ease-in-out infinite}
+.scene-bw.idle .bw-flash-in{animation:bw-breathe 3s ease-in-out infinite}
+.scene-bw.idle .bw-report{animation:bw-bob 3.4s ease-in-out infinite}
+.scene-bw.idle .bw-sp{animation:bw-twinkle 2.2s ease-in-out var(--d) infinite}
+.scene-bw.idle .bw-smug-head{animation:bw-nod 5s ease-in-out 1s infinite}
+
+@keyframes bw-on{0%{opacity:0}100%{opacity:1}}
+@keyframes bw-off{0%{opacity:1}100%{opacity:0}}
+@keyframes bw-fret{0%,100%{rotate:0deg}30%{rotate:-2.4deg;translate:-.1cqw 0}70%{rotate:2deg;translate:.1cqw 0}}
+@keyframes bw-fidget{0%,100%{rotate:0deg}8%{rotate:-1.6deg}16%{rotate:1.2deg}24%,100%{rotate:0deg}}
+@keyframes bw-shout{0%,100%{scale:1;rotate:0deg}40%{scale:1.06;rotate:-3deg}}
+@keyframes bw-flutter{0%,100%{rotate:0deg;translate:0 0}25%{rotate:9deg;translate:.3cqw .25cqw}50%{rotate:-4deg;translate:-.2cqw .5cqw}75%{rotate:6deg;translate:.1cqw .2cqw}}
+@keyframes bw-slam{0%{scale:2.6;rotate:-14deg;opacity:0}45%{opacity:1}70%{scale:.94;rotate:2deg}100%{scale:1;rotate:0deg;opacity:1}}
+@keyframes bw-pop{0%{scale:0}100%{scale:1}}
+@keyframes bw-stamp{0%{scale:0;rotate:-40deg}100%{scale:1;rotate:0deg}}
+@keyframes bw-flood{0%{clip-path:circle(0% at var(--fx) var(--fy))}100%{clip-path:circle(130% at var(--fx) var(--fy))}}
+@keyframes bw-drop{0%{translate:0 0;rotate:0deg;opacity:1}85%{opacity:1}100%{translate:0 var(--drop);rotate:8deg;opacity:0}}
+@keyframes bw-rattle{0%,100%{translate:0 0;rotate:0deg}12%,37%,62%,87%{translate:-.25cqw 0;rotate:-1.5deg}25%,50%,75%{translate:.25cqw -.1cqw;rotate:1.5deg}}
+@keyframes bw-rise{0%{translate:0 var(--up)}100%{translate:0 0}}
+@keyframes bw-swapin{0%{opacity:0;scale:.92}30%{opacity:1}100%{opacity:1;scale:1}}
+@keyframes bw-wobble{0%,100%{rotate:0deg;scale:1}25%{rotate:-7deg;scale:1.04}60%{rotate:5deg;scale:.98}}
+@keyframes bw-spin{0%,100%{rotate:0deg;scale:1}50%{rotate:10deg;scale:1.04}}
+@keyframes bw-breathe{0%,100%{scale:1}50%{scale:1.1}}
+@keyframes bw-bob{0%,100%{translate:0 0}50%{translate:0 -.35cqw}}
+@keyframes bw-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
+@keyframes bw-nod{0%,100%{rotate:0deg}30%{rotate:-5deg}60%{rotate:3deg}}
+/* scene-bw: end */
 
 /* ---------- where it started ---------- */
 .origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
