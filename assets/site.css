@@ -442,6 +442,107 @@ a:hover .go::after,.go:hover::after{transform:translateX(3px)}
 @keyframes mc-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
 @keyframes mc-wiggle{0%,80%,100%{rotate:0deg}85%{rotate:-2deg}90%{rotate:1.5deg}95%{rotate:-.8deg}}
 /* scene-mc: end */
+/* scene-gn: start */
+.scene-gn .gn-w{position:absolute;inset:0}
+.scene-gn .gn-poof,.scene-gn .gn-word,.scene-gn .gn-bang,.scene-gn .gn-sp,.scene-gn .gn-cloud{transform-origin:50% 50%}
+.scene-gn .gn-stack,.scene-gn .gn-lamp{transform-origin:50% 100%}
+.scene-gn .gn-puff{transform-origin:15% 85%;opacity:0}
+.scene-gn .gn-genie-tada,.scene-gn .gn-genie-clap,.scene-gn .gn-genie-head-smile,.scene-gn .gn-genie-head-shocked,
+.scene-gn .gn-scrub-head-yell,.scene-gn .gn-scrub-marks,.scene-gn .gn-before,.scene-gn .gn-ribbon-1,.scene-gn .gn-cloud,
+.scene-gn .gn-bang{opacity:0}
+
+/* armed: the moment before the intro */
+.scene-gn.armed .gn-poof,.scene-gn.armed .gn-ribbon-1,.scene-gn.armed .gn-word,.scene-gn.armed .gn-sp{scale:0}
+.scene-gn.armed .gn-grig,.scene-gn.armed .gn-afterset,.scene-gn.armed .gn-ribbon,.scene-gn.armed .gn-scrub-head{opacity:0}
+.scene-gn.armed .gn-before,.scene-gn.armed .gn-scrub-head-yell,.scene-gn.armed .gn-ribbon-1{opacity:1}
+
+/* the intro, once */
+.scene-gn.play .gn-srig{animation:gn-scrub 5.2s linear both}
+.scene-gn.play .gn-scrub-marks{animation:gn-marks 5.2s linear both}
+.scene-gn.play .gn-poof{animation:gn-poof 5.2s linear both}
+.scene-gn.play .gn-ribbon-1{animation:gn-ribbon1 5.2s linear both}
+.scene-gn.play .gn-ribbon{animation:gn-ribbon2 5.2s linear both}
+.scene-gn.play .gn-grig{animation:gn-rise 5.2s linear both}
+.scene-gn.play .gn-genie-tada{animation:gn-tada 5.2s linear both}
+.scene-gn.play .gn-genie-clap{animation:gn-clap 5.2s linear both}
+.scene-gn.play .gn-genie-flex{animation:gn-hide 1s both}
+.scene-gn.play .gn-gpose{animation:gn-clapjolt 5.2s linear both}
+.scene-gn.play .gn-genie-head-smile{animation:gn-hsmile 5.2s linear both}
+.scene-gn.play .gn-genie-head-shocked{animation:gn-hshock 5.2s linear both}
+.scene-gn.play .gn-genie-head{animation:gn-hsmug 5.2s linear both}
+.scene-gn.play .gn-scrub-head-yell{animation:gn-hyell 5.2s linear both}
+.scene-gn.play .gn-scrub-head{animation:gn-hshock2 5.2s linear both}
+.scene-gn.play .gn-sh{animation:gn-leanl 5.2s linear both}
+.scene-gn.play .gn-gh{animation:gn-leanr 5.2s linear both}
+.scene-gn.play .gn-bang{animation:gn-bang 5.2s linear both}
+.scene-gn.play .gn-cloud{animation:gn-billow .45s cubic-bezier(.3,1.5,.5,1) calc(3.95s + var(--d)) both,gn-churn .7s ease-in-out calc(4.45s + var(--o)) infinite}
+.scene-gn.play .gn-before{animation:gn-before 5.2s linear both}
+.scene-gn.play .gn-afterset{animation:gn-afterset 5.2s linear both}
+.scene-gn.play .gn-burst-auto{animation:gn-auto 5.2s linear both}
+.scene-gn.play .gn-burst-know{animation:gn-know 5.2s linear both}
+.scene-gn.play .gn-burst-grease{animation:gn-hidescale 1s both}
+.scene-gn.play .gn-sp{animation:gn-hidescale 1s both}
+.scene-gn.play .gn-after-head{animation:gn-show 1s both}
+
+/* on across the swap, then small idle loops */
+.scene-gn.idle .gn-genie-clap{animation:gn-hidefrom 0.3s ease-in-out 0.1s both}
+.scene-gn.idle .gn-genie-flex{animation:gn-showfrom 0.3s ease-in-out 0.1s both}
+.scene-gn.idle .gn-genie-head{animation:gn-nod 6s ease-in-out 3s infinite}
+.scene-gn.idle .gn-grig{animation:gn-bob 3.4s ease-in-out 2.4s infinite}
+.scene-gn.idle .gn-burst-grease{animation:gn-pop .45s cubic-bezier(.3,1.6,.5,1) 0.35s both,gn-sway 7s ease-in-out 1.2s infinite}
+.scene-gn.idle .gn-burst-auto{animation:gn-sway 6s ease-in-out .4s infinite}
+.scene-gn.idle .gn-burst-know{animation:gn-sway 6.5s ease-in-out 1.5s infinite reverse}
+.scene-gn.idle .gn-poof{animation:gn-breathe 5s ease-in-out 2s infinite}
+.scene-gn.idle .gn-cloud{animation:gn-clear .8s cubic-bezier(.4,0,.7,1) calc(0.7s + var(--d)) both}
+.scene-gn.idle .gn-sp{animation:gn-pop .4s cubic-bezier(.3,1.6,.5,1) calc(1.45s + var(--d)) both,gn-twinkle 2.4s ease-in-out calc(2.45s + var(--d)) infinite}
+.scene-gn.idle .gn-after-head{animation:gn-laugh 1s ease-in-out 1.45s 2,gn-nod 5.5s ease-in-out 4.45s infinite}
+.scene-gn.idle .gn-stack{animation:gn-boing .5s cubic-bezier(.3,1.6,.5,1) 1.3499999999999999s both}
+.scene-gn.idle .gn-puff{animation:gn-hiccup 5s ease-out 3.2s infinite}
+.scene-gn.idle .gn-lamp{animation:gn-jolt 5s ease-out 3.2s infinite}
+
+@keyframes gn-scrub{0.00%{translate:0 0;rotate:0deg;animation-timing-function:linear}1.92%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}4.23%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}6.54%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}8.85%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}11.15%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}13.46%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}15.77%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}18.08%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}20.38%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}22.69%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}25.00%{translate:0.22cqw -0.00cqw;rotate:0.8deg;animation-timing-function:ease-in-out}27.31%{translate:-0.22cqw -0.12cqw;rotate:-0.8deg;animation-timing-function:ease-in-out}29.81%{translate:0 0;rotate:0deg}100.00%{translate:0 0;rotate:0deg}}
+@keyframes gn-marks{0.00%{opacity:1;rotate:0deg;animation-timing-function:ease-in-out}7.69%{opacity:1;rotate:-14deg;animation-timing-function:ease-in-out}15.38%{opacity:1;rotate:6deg;animation-timing-function:ease-in-out}23.08%{opacity:1;rotate:-10deg;animation-timing-function:steps(1,end)}28.85%{opacity:0}100.00%{opacity:0}}
+@keyframes gn-poof{0.00%{scale:0;rotate:-30deg;animation-timing-function:steps(1,end)}27.88%{scale:0;rotate:-30deg;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}36.54%{scale:1;rotate:0deg;animation-timing-function:ease-in-out}45.19%{scale:1.06;rotate:3deg;animation-timing-function:ease-in-out}54.81%{scale:1;rotate:0deg}100.00%{scale:1;rotate:0deg}}
+@keyframes gn-ribbon1{0.00%{scale:0;opacity:1;animation-timing-function:steps(1,end)}27.88%{scale:0;opacity:1;animation-timing-function:ease-out}34.62%{scale:1;opacity:1;animation-timing-function:steps(1,end)}88.46%{scale:1;opacity:0}100.00%{scale:1;opacity:0}}
+@keyframes gn-ribbon2{0.00%{opacity:0;animation-timing-function:steps(1,end)}88.46%{opacity:1;animation-timing-function:steps(1,end)}100.00%{opacity:1}}
+@keyframes gn-rise{0.00%{scale:.1;translate:0 2cqw;opacity:0;animation-timing-function:steps(1,end)}29.81%{scale:.1;translate:0 2cqw;opacity:1;animation-timing-function:ease-out}38.46%{scale:1.1;translate:0 -1.2cqw;opacity:1;animation-timing-function:ease-in-out}43.27%{scale:.97;translate:0 .3cqw;opacity:1;animation-timing-function:ease-in-out}47.12%{scale:1;translate:0 0;opacity:1}100.00%{scale:1;translate:0 0;opacity:1}}
+@keyframes gn-tada{0.00%{opacity:0;animation-timing-function:steps(1,end)}0.00%{opacity:1;animation-timing-function:steps(1,end)}73.08%{opacity:0;animation-timing-function:steps(1,end)}100.00%{opacity:0}}
+@keyframes gn-clap{0.00%{opacity:0;animation-timing-function:steps(1,end)}73.08%{opacity:1;animation-timing-function:steps(1,end)}100.00%{opacity:1}}
+@keyframes gn-clapjolt{0.00%{scale:1;animation-timing-function:steps(1,end)}73.08%{scale:1;animation-timing-function:ease-out}75.00%{scale:1.06 .96;animation-timing-function:ease-in-out}78.85%{scale:1}100.00%{scale:1}}
+@keyframes gn-hsmile{0.00%{opacity:0;animation-timing-function:steps(1,end)}0.00%{opacity:1;animation-timing-function:steps(1,end)}50.00%{opacity:0;animation-timing-function:steps(1,end)}100.00%{opacity:0}}
+@keyframes gn-hshock{0.00%{opacity:0;animation-timing-function:steps(1,end)}50.00%{opacity:1;animation-timing-function:steps(1,end)}73.08%{opacity:0;animation-timing-function:steps(1,end)}100.00%{opacity:0}}
+@keyframes gn-hsmug{0.00%{opacity:0;animation-timing-function:steps(1,end)}73.08%{opacity:1;animation-timing-function:steps(1,end)}100.00%{opacity:1}}
+@keyframes gn-hyell{0.00%{opacity:0;animation-timing-function:steps(1,end)}0.00%{opacity:1;animation-timing-function:steps(1,end)}50.00%{opacity:0;animation-timing-function:steps(1,end)}100.00%{opacity:0}}
+@keyframes gn-hshock2{0.00%{opacity:0;animation-timing-function:steps(1,end)}50.00%{opacity:1;animation-timing-function:steps(1,end)}100.00%{opacity:1}}
+@keyframes gn-leanl{0.00%{rotate:0deg;translate:0 0;animation-timing-function:steps(1,end)}50.00%{rotate:0deg;translate:0 0;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}54.81%{rotate:-8deg;translate:-.6cqw 0;animation-timing-function:steps(1,end)}69.23%{rotate:-8deg;translate:-.6cqw 0;animation-timing-function:ease-in-out}75.00%{rotate:-4deg;translate:-.3cqw 0}100.00%{rotate:-4deg;translate:-.3cqw 0}}
+@keyframes gn-leanr{0.00%{rotate:0deg;translate:0 0;animation-timing-function:steps(1,end)}50.00%{rotate:0deg;translate:0 0;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}54.81%{rotate:12deg;translate:1cqw 0;animation-timing-function:steps(1,end)}69.23%{rotate:12deg;translate:1cqw 0;animation-timing-function:ease-in-out}75.00%{rotate:0deg;translate:0 0}100.00%{rotate:0deg;translate:0 0}}
+@keyframes gn-bang{0.00%{scale:0;opacity:1;animation-timing-function:steps(1,end)}50.96%{scale:0;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}57.69%{scale:1;rotate:0deg;opacity:1;animation-timing-function:ease-in-out}63.46%{scale:1.08;rotate:-6deg;opacity:1;animation-timing-function:ease-in-out}67.31%{scale:1;rotate:4deg;opacity:1;animation-timing-function:ease-in}72.12%{scale:0;rotate:0deg;opacity:1}100.00%{scale:0;opacity:1}}
+@keyframes gn-before{0.00%{opacity:0;animation-timing-function:steps(1,end)}0.00%{opacity:1;animation-timing-function:steps(1,end)}88.46%{opacity:0;animation-timing-function:steps(1,end)}100.00%{opacity:0}}
+@keyframes gn-afterset{0.00%{opacity:0;animation-timing-function:steps(1,end)}88.46%{opacity:1;animation-timing-function:steps(1,end)}100.00%{opacity:1}}
+@keyframes gn-auto{0.00%{scale:0;animation-timing-function:steps(1,end)}82.69%{scale:0;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}91.35%{scale:1}100.00%{scale:1}}
+@keyframes gn-know{0.00%{scale:0;animation-timing-function:steps(1,end)}91.35%{scale:0;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}100.00%{scale:1}100.00%{scale:1}}
+@keyframes gn-hide{0%,100%{opacity:0}}
+@keyframes gn-show{0%,100%{opacity:1}}
+@keyframes gn-hidescale{0%,100%{scale:0}}
+@keyframes gn-hidefrom{0%{opacity:1}100%{opacity:0}}
+@keyframes gn-showfrom{0%{opacity:0}100%{opacity:1}}
+@keyframes gn-pop{0%{scale:0}100%{scale:1}}
+@keyframes gn-swapin{0%{opacity:0;scale:.9}30%{opacity:1}100%{opacity:1;scale:1}}
+@keyframes gn-billow{0%{opacity:1;scale:0;rotate:-20deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes gn-churn{0%,100%{scale:1;rotate:0deg}50%{scale:1.06;rotate:4deg}}
+@keyframes gn-clear{0%{opacity:1;scale:1;translate:0 0}70%{opacity:.9}100%{opacity:0;scale:.35;translate:var(--cx) var(--cy)}}
+@keyframes gn-boing{0%{scale:1}40%{scale:1.08 .9}100%{scale:1}}
+@keyframes gn-bob{0%,100%{translate:0 0}50%{translate:0 -.45cqw}}
+@keyframes gn-nod{0%,100%{rotate:0deg}30%{rotate:-4deg}60%{rotate:3deg}}
+@keyframes gn-laugh{0%,100%{rotate:0deg;translate:0 0}25%{rotate:-4deg;translate:0 -.2cqw}75%{rotate:4deg;translate:0 .1cqw}}
+@keyframes gn-sway{0%,100%{rotate:0deg;scale:1}50%{rotate:3deg;scale:1.03}}
+@keyframes gn-breathe{0%,100%{scale:1;rotate:0deg}50%{scale:1.03;rotate:2deg}}
+@keyframes gn-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
+@keyframes gn-hiccup{0%,80%{opacity:0;scale:.2;translate:0 0}84%{opacity:1;scale:1}96%{opacity:0;scale:1.4;translate:.6cqw -1.2cqw}100%{opacity:0}}
+@keyframes gn-jolt{0%,80%,88%,100%{translate:0 0}83%{translate:0 -.25cqw}}
+@keyframes gn-flap{0%,100%{rotate:0deg}50%{rotate:-14deg}}
+
+/* scene-gn: end */
 
 /* ---------- where it started ---------- */
 .origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
