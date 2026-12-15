@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Power and heat-loss reports · Christian Freed</title>
+<meta name="description" content="A scheduled AI task that builds power and heat-loss reports from a job's documents and an Excel calculator. About 2 hours per report down to under a minute.">
+<link rel="canonical" href="https://christianfreed.com/work/power-reports/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power and heat-loss reports · Christian Freed">
+<meta property="og:description" content="On-demand reports that took about 2 hours each now arrive in under a minute.">
+<meta property="og:url" content="https://christianfreed.com/work/power-reports/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="../../">Christian Freed</a>
+    <a class="l" href="../../#work">Work</a>
+    <a class="l opt" href="../../#how">How I work</a>
+    <a class="l opt" href="../../#side">Side projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../../#work">All work</a>
+    <p class="meta"><span class="team">Engineering + sales support</span><span class="pill pill--live">In daily use</span></p>
+    <h1>Power and heat-loss reports, on demand</h1>
+    <p class="sum">A scheduled AI task picks up each report request, pulls the job’s documents from the document system, runs the numbers through the Excel calculator and emails the finished report back.</p>
+    <figure class="art">
+      <img src="../../img/gemini/power-reports.png" alt="Illustration: a request email turning into a finished one-page report almost instantly">
+      <figcaption class="ph"><b>Illustration coming</b><span>G4 · img/gemini/power-reports.png</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="headline">
+    <span class="n">&lt;1 min</span>
+    <div><p class="t">per report, down from about 2 hours</p><p class="c">About 15 reports a week no longer take 30 hours of a senior executive’s time.</p></div>
+  </div>
+
+  <div class="sections">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>Many controller jobs need a power and heat-loss report. A senior executive built each one by hand: finding the job’s data form, copying motor, voltage and option values into a BTU calculator, and laying out the result.</p>
+        <p>Each report took about 2 hours, at about 15 reports a week.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>How it works</h2>
+      <div class="body">
+        <ol class="flow" style="--n:5">
+          <li><b>Request comes in</b><span>A job number, sent the way people always have</span></li>
+          <li><b>Pull the documents</b><span>The current data form from DocuWare, skipping voided versions</span></li>
+          <li><b>Run the calculator</b><span>Values go into the Excel calculator and its formulas are recomputed</span></li>
+          <li><b>Lay out the report</b><span>One page per car, in one of five formats</span></li>
+          <li class="check"><b>Email it back</b><span>With a consistent subject line, and the request leaves the queue</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I built</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>An intake path</strong> that picks up each request by job number and pulls the current data form from DocuWare.</li>
+          <li><strong>A skill</strong> that reads motor, voltage and option data into the Excel calculator, recomputes its formulas in Python, and produces a one-page report for every car.</li>
+          <li><strong>Layout logic</strong> that picks one of five report formats from the job’s flags.</li>
+          <li><strong>A tripwire</strong> that stops the run if the calculator’s formulas change, instead of quietly producing wrong numbers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Bringing the team on board</h2>
+      <div class="body">
+        <p>Requesters in both departments do nothing new. They send a request with a job number and get the finished report back by email. Completed and duplicate requests move out of the queue on their own, and every value on a report can still be checked against the job’s own data form.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Stack</h2>
+      <div class="body">
+        <ul class="chips"><li>Claude Skills</li><li>Scheduled tasks</li><li>Python</li><li>Excel</li><li>DocuWare</li><li>Google Drive</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>See the numbers</h2>
+      <div class="body">
+        <div class="numbers">
+          <ul>
+            <li><b>30 hrs</b><span>of executive time freed every week</span></li>
+            <li><b><a href="../../portfolio/#c3">~$600K</a></b><span>a year in executive time, back to running the business</span></li>
+          </ul>
+          <p><a href="../../portfolio/#c3">How these figures were worked out</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="pager" aria-label="More case studies">
+    <a class="prev" href="../order-qa/"><small>Previous</small><b>Order QA app</b></a>
+    <a class="next" href="../job-history-search/"><small>Next</small><b>Job History Search</b></a>
+  </nav>
+</div>
+
+<section class="band contact contact--slim" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Want to see it run?</h2>
+    <p>I’m happy to walk you through this tool in 20 minutes, or talk about a slow process of your own.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:christianfreed@gmail.com?subject=Walkthrough%3A%20Power%20and%20heat-loss%20reports">Book a walkthrough</a>
+      <a class="btn btn--ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Christian Freed</span>
+    <span>Real screens have customer, job and product details replaced with placeholders. Figures come from real use of these tools.</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

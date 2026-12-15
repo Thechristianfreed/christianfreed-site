@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data anonymizer for AI document processing · Christian Freed</title>
+<meta name="description" content="A fail-closed privacy gate that swaps customer details for consistent stand-ins before any AI step sees a document, then proves nothing leaked. 0 leaks across 155 replacements.">
+<link rel="canonical" href="https://christianfreed.com/work/data-anonymizer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Data anonymizer for AI document processing · Christian Freed">
+<meta property="og:description" content="A privacy gate in front of AI document processing. 0 leaks across 155 replacements.">
+<meta property="og:url" content="https://christianfreed.com/work/data-anonymizer/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="../../">Christian Freed</a>
+    <a class="l" href="../../#work">Work</a>
+    <a class="l opt" href="../../#how">How I work</a>
+    <a class="l opt" href="../../#side">Side projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../../#work">All work</a>
+    <p class="meta"><span class="team">Data security</span><span class="pill">Built and tested</span></p>
+    <h1>Data anonymizer for AI document processing</h1>
+    <p class="sum">A fail-closed privacy gate that replaces every customer detail in a request email and its PDF attachments with a consistent stand-in before any AI step sees them, proves nothing leaked, and holds anything it can’t verify.</p>
+    <figure class="art">
+      <img src="../../img/gemini/data-anonymizer.png" alt="Illustration: a document passing through a gate, with names swapped for neutral stand-ins">
+      <figcaption class="ph"><b>Illustration coming</b><span>G7 · img/gemini/data-anonymizer.png</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="headline">
+    <span class="n">0 leaks</span>
+    <div><p class="t">across 155 replacements</p><p class="c">On a real 50-page specification, with every page’s technical content left word for word.</p></div>
+  </div>
+
+  <div class="sections">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>Request packages are full of customer data: building names and addresses, owners, contractors, consultants, contacts, job numbers and budgets.</p>
+        <p>Blacking text out breaks the step that reads the document next, which then can’t tell the owner from the contractor. And a black box drawn over PDF text leaves the text in the file.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>How it works</h2>
+      <div class="body">
+        <ol class="flow" style="--n:5">
+          <li><b>Scan everything</b><span>Email, attachments, titles, bookmarks and metadata</span></li>
+          <li><b>Pick stand-ins</b><span>One consistent stand-in per value, used everywhere</span></li>
+          <li><b>Redact for real</b><span>Original characters deleted, not covered up</span></li>
+          <li><b>Check for leaks</b><span>The output is reopened from disk and checked independently</span></li>
+          <li class="check"><b>Pass, hold or fail</b><span>Only a verified package moves on to the AI step</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I built</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Layered detectors</strong> for known names, labeled fields, unlabeled building names, consultant file numbers, phone numbers, emails, addresses, job numbers, signatures and PDF author fields. Technical content passes through untouched.</li>
+          <li><strong>Two-phase replacement:</strong> every source is scanned first, then each value gets one stand-in everywhere it appears, from the subject line to the PDF title block, bookmarks and file name.</li>
+          <li><strong>True PDF redaction</strong> that deletes the original characters, scrubs metadata, bookmarks, comments, form fields and embedded files, and blanks logos and signatures.</li>
+          <li><strong>An independent leak check</strong> that exits PASS, REVIEW or FAIL, so a scheduler can gate the next step on it.</li>
+          <li><strong>A private key file</strong>, kept outside the shareable output, that restores real values only for a final step that involves no AI.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Security design</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>A documented trust boundary.</strong> The gate runs before anything an AI can reach, and the restore step stays outside it.</li>
+          <li><strong>Least privilege and fail-safe defaults.</strong> The AI side never holds the key, and an unverified package never moves on.</li>
+          <li><strong>Honest labeling.</strong> The output is called pseudonymized, not anonymous, because a reversible key exists and context can still hint at identity.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Who it’s for</h2>
+      <div class="body">
+        <p>IT and data-security stakeholders who need to approve AI use on customer documents. It runs as a standalone gate, ready to sit in front of any AI document step, and it was tested against real-world layouts, including building names hidden in unlabeled page headers.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Stack</h2>
+      <div class="body">
+        <ul class="chips"><li>Python</li><li>PyMuPDF</li><li>pytest</li><li>YAML config</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>See the numbers</h2>
+      <div class="body">
+        <div class="numbers">
+          <ul>
+            <li><b>37</b><span>automated tests, with each detection pattern covered by its own regression test</span></li>
+            <li><b>50 pages</b><span>of a real specification processed, technical content unchanged</span></li>
+          </ul>
+          <p><a href="../../portfolio/#c5">The full case in the portfolio</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="pager" aria-label="More case studies">
+    <a class="prev" href="../quote-forms/"><small>Previous</small><b>Quote request forms</b></a>
+    <a class="next" href="../output-tracker/"><small>Next</small><b>Excel output tracker</b></a>
+  </nav>
+</div>
+
+<section class="band contact contact--slim" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Want to see it run?</h2>
+    <p>I’m happy to walk you through this tool in 20 minutes on a synthetic sample, or talk about a privacy problem of your own.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:christianfreed@gmail.com?subject=Walkthrough%3A%20Data%20anonymizer">Book a walkthrough</a>
+      <a class="btn btn--ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Christian Freed</span>
+    <span>Real screens have customer, job and product details replaced with placeholders. Figures come from real use of these tools.</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

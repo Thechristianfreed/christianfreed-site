@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI request-to-quote automation · Christian Freed</title>
+<meta name="description" content="AI agents that read long technical specs, fill a request form with a source for every value, and build the quote in the CPQ system. 4× the requests processed a day.">
+<link rel="canonical" href="https://christianfreed.com/work/quote-automation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI request-to-quote automation · Christian Freed">
+<meta property="og:description" content="AI agents that read long technical specs and build the quote in the CPQ system. 4× the requests processed a day.">
+<meta property="og:url" content="https://christianfreed.com/work/quote-automation/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="../../">Christian Freed</a>
+    <a class="l" href="../../#work">Work</a>
+    <a class="l opt" href="../../#how">How I work</a>
+    <a class="l opt" href="../../#side">Side projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../../#work">All work</a>
+    <p class="meta"><span class="team">Sales</span><span class="pill pill--live">In daily use</span></p>
+    <h1>AI request-to-quote automation</h1>
+    <p class="sum">AI agents read the technical documents sales reps send in, fill a structured request form with a source for every value, and build the quote in the CPQ system through the browser.</p>
+    <figure class="art">
+      <img src="../../img/gemini/quote-automation.png" alt="Illustration: a thick specification binder whose pages flow into a tidy, filled-in quote form">
+      <figcaption class="ph"><b>Illustration coming</b><span>G2 · img/gemini/quote-automation.png</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="headline">
+    <span class="n">4x</span>
+    <div><p class="t">requests processed a day</p><p class="c">16 a day, up from a 4-a-day average and a best day of 6, with no added staff. The limit now is how many requests come in, not how fast they can be processed.</p></div>
+  </div>
+
+  <div class="sections">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>Quote requests arrive with specifications of 90 to 200 pages, formatted differently by every consultant. The few dozen values that matter are scattered through them, and each one then had to be re-keyed into the configure-price-quote (CPQ) system by hand.</p>
+        <p>The work also has real judgment calls, and a confident wrong value costs more than a slow right one. So the automation had to know when not to answer.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>How it works</h2>
+      <div class="body">
+        <ol class="flow" style="--n:6">
+          <li><b>Email intake</b><span>Apps Script watches the inbox and files each request</span></li>
+          <li><b>Job queue</b><span>Numbered job folders, first in, first out</span></li>
+          <li><b>Python triage</b><span>Only the relevant pages of a long PDF move on, as text</span></li>
+          <li><b>Extraction agent</b><span>Fills the request form and sources every value</span></li>
+          <li><b>Browser agent</b><span>Builds each configuration in the CPQ system and generates the quote</span></li>
+          <li class="check"><b>Exception review</b><span>A person checks only what was flagged</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I built</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>An email intake</strong> in Apps Script that files each request and its useful attachments into a numbered job folder, and moves folders along by a status marker.</li>
+          <li><strong>A triage script</strong> in Python that keyword-scores every page of a long PDF and passes only the relevant ones to the AI step.</li>
+          <li><strong>An extraction agent</strong> that identifies the product type, fills the matching request form, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+          <li><strong>A browser agent</strong> that finds the right account, creates the opportunity, builds one configuration per car or car group, adds alternates and generates the quote.</li>
+          <li><strong>Scheduled runs</strong> with a structured handoff file between agents, one shared house-rules file every step reads first, and guards against duplicate jobs.</li>
+          <li><strong>A link to the manufacturing ERP</strong>, so quote data can flow on without re-keying, and estimates can later be compared against actual cost.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>In the real tool</h2>
+      <div class="body shots">
+        <p class="note">Real screens from the CPQ system the browser agent works in. Project names and the manufacturer’s part numbers are replaced with placeholders.</p>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Product Configurator · global step</b></div>
+            <img src="../../img/real/tacton-01-global-step.jpg" width="1404" height="583" alt="The product configurator's first step, with job-wide settings filled in by the browser agent" loading="lazy"></div>
+          <figcaption>The first configurator step. The agent fills and checks a whole step in one batched script call instead of clicking field by field.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Product Configurator · Manage Cars</b></div>
+            <img src="../../img/real/tacton-02-manage-cars.jpg" width="1404" height="583" alt="The Manage Cars step: hoistway rating, group name, number of cars and number of landings" loading="lazy"></div>
+          <figcaption>Manage Cars: the group, car count and landings, taken from the filled request form.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Product Configurator · result</b></div>
+            <img src="../../img/real/tacton-03-configuration-result.jpg" width="1404" height="583" alt="The configured result: the order lines the agent produces, with part numbers masked" loading="lazy"></div>
+          <figcaption>The configured result: the order lines the agent produces, ready for the quote.</figcaption>
+        </figure>
+        <div class="table">
+          <table>
+            <caption>Every value carries its source (illustrative rows)</caption>
+            <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Job type</td><td>Hydraulic</td><td><span class="tag tag--exp">Explicit</span></td><td>Spec section on hydraulic elevator equipment</td></tr>
+              <tr><td>Pump motor HP</td><td>Chart value</td><td><span class="tag tag--inf">Inferred</span></td><td>Not stated; sized from the speed and capacity chart</td></tr>
+              <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag tag--inf">Inferred</span></td><td>Spec is silent; flagged for review</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Bringing the team on board</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Nothing changed for the reps.</strong> They email requests exactly as before, and the pipeline picks them up from there.</li>
+          <li><strong>Checked against real quotes.</strong> Agent output was compared with hand-entered quotes while each step was built, so the automation matched the real process before it took any of it over.</li>
+          <li><strong>New versions run beside the live one.</strong> Changes are proven on a separate copy first, so the people relying on it never see a broken run.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Trust and cost</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Flag, don’t guess.</strong> Values the documents can’t settle are flagged, and each run’s notification lists the open items.</li>
+          <li><strong>A paper trail for every quote.</strong> Each job leaves a filled form, an evidence table, a result record and a handoff file.</li>
+          <li><strong>The right model for each step.</strong> Extraction runs on Opus, CPQ entry on Sonnet, and a Selenium script can take over entry at no model cost at all.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Stack</h2>
+      <div class="body">
+        <ul class="chips"><li>Claude agents</li><li>Claude Skills</li><li>Scheduled tasks</li><li>Claude in Chrome</li><li>Google Apps Script</li><li>Google Drive</li><li>Python</li><li>pdfplumber</li><li>Selenium</li><li>Tacton CPQ</li><li>V9 / V11 ERP</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>See the numbers</h2>
+      <div class="body">
+        <div class="numbers">
+          <ul>
+            <li><b>32%</b><span>more accurate than a seasoned estimator working by hand, across a 100-job comparison</span></li>
+            <li><b>75%</b><span>lower staff cost per request</span></li>
+            <li><b><a href="../../portfolio/#c1">$140K–$252K</a></b><span>a year in hiring avoided, since the same team handles 4× the volume</span></li>
+          </ul>
+          <p><a href="../../portfolio/#c1">How these figures were worked out</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="pager" aria-label="More case studies">
+    <a class="prev" href="../solar-bid/"><small>Previous</small><b>Commercial solar electrical bid</b></a>
+    <a class="next" href="../order-qa/"><small>Next</small><b>Order QA app</b></a>
+  </nav>
+</div>
+
+<section class="band contact contact--slim" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Want to see it run?</h2>
+    <p>I’m happy to walk you through this tool in 20 minutes, or talk about a slow process of your own.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:christianfreed@gmail.com?subject=Walkthrough%3A%20AI%20request-to-quote">Book a walkthrough</a>
+      <a class="btn btn--ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Christian Freed</span>
+    <span>Real screens have customer, job and product details replaced with placeholders. Figures come from real use of these tools.</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

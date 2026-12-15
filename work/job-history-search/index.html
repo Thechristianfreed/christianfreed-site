@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Job History Search · Christian Freed</title>
+<meta name="description" content="A desktop app that turns every job's CPQ export into a searchable, nightly-refreshed database of 1,830 elevator cars. About 30 hours a week freed (estimate).">
+<link rel="canonical" href="https://christianfreed.com/work/job-history-search/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Job History Search · Christian Freed">
+<meta property="og:description" content="“Have we done this before?” answered in seconds, from 1,830 elevator cars refreshed every night.">
+<meta property="og:url" content="https://christianfreed.com/work/job-history-search/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="../../">Christian Freed</a>
+    <a class="l" href="../../#work">Work</a>
+    <a class="l opt" href="../../#how">How I work</a>
+    <a class="l opt" href="../../#side">Side projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../../#work">All work</a>
+    <p class="meta"><span class="team">Engineering + sales</span><span class="pill pill--live">In daily use</span></p>
+    <h1>Job History Search</h1>
+    <p class="sum">A desktop app that turns every job’s CPQ export into a searchable database of every elevator car, refreshed every night. It replaced a master spreadsheet that was kept up by hand.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Job History Search · build a search</b></div>
+      <img src="../../img/real/jhs-02-build-search.jpg" width="1280" height="551" alt="A search for cars that are Hydro and have a TKE/Dover valve: 9 cars match, and the app answers “Have we done this before? Yes”"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="headline">
+    <span class="n">~30 hrs</span>
+    <div><p class="t">a week freed (estimate)</p><p class="c">Sales engineers asked engineering about 72 job-history questions a week, each costing about 30 minutes of two people’s time, and only about 40% found a match. Now a search takes minutes, and every question gets an answer from the data.</p></div>
+  </div>
+
+  <div class="sections">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>When sales needed a past job with a particular combination of features, a rep walked over to engineering and asked whether anyone remembered one. The answer depended on an engineer’s memory, or on the paper files on their desk.</p>
+        <p>Engineering’s master list was an Excel sheet kept by hand, one row per elevator car with nearly 190 columns, and it couldn’t answer questions across jobs. The data already existed in each job’s CPQ export, but in a form no one could read: about 550 field types, where the number at the end of a field name can mean the car, a landing or part of the name.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>How it works</h2>
+      <div class="body">
+        <ol class="flow" style="--n:5">
+          <li><b>Nightly import</b><span>Reads only new or changed job files</span></li>
+          <li><b>Decode every field</b><span>Into jobs, configurations and cars</span></li>
+          <li><b>Build the columns</b><span>189 columns in 20 groups, from an editable mapping file</span></li>
+          <li><b>Publish a version</b><span>A new database on the shared drive, with rollback</span></li>
+          <li class="check"><b>Ask anything</b><span>Engineers, sales and executives search in seconds</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I built</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>A nightly importer</strong> that decodes every field and never lets an unreadable file erase a job’s existing data.</li>
+          <li><strong>A column engine</strong> driven by a mapping file admins can edit, so changing a column rebuilds every job’s grid without re-reading any files.</li>
+          <li><strong>Versioned publishing:</strong> each import writes a new SQLite database and switches a small pointer file to it, so no one ever reads a half-written file.</li>
+          <li><strong>A desktop app with four screens:</strong> an engineering grid, a plain-language search builder with value counts and trend charts, a parts search, and an admin screen for imports, data health and versions.</li>
+          <li><strong>Two-way engineering input:</strong> notes and corrections save instantly and merge into the next nightly build. A correction the CPQ data later contradicts is flagged, never silently lost.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>In the real tool</h2>
+      <div class="body shots">
+        <p class="note">Real screens. Job numbers show only their last four digits, and job, customer and product names are replaced with placeholders.</p>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Explore</b></div>
+            <img src="../../img/real/jhs-01-explore.jpg" width="1280" height="551" alt="Value counts for the controller version field across 1,830 cars, then the cars that match the selected value" loading="lazy"></div>
+          <figcaption>Explore: pick any field to see how many cars have each value, then the cars behind it.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Engineering grid</b></div>
+            <img src="../../img/real/jhs-04-engineering-grid.jpg" width="1280" height="551" alt="The engineering grid: one row per job with filters, sorting and quick search" loading="lazy"></div>
+          <figcaption>The engineering grid keeps the spreadsheet’s column names and groups, so engineers see the list they already know.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Engineering grid · car data</b></div>
+            <img src="../../img/real/jhs-05-engineering-car-data.jpg" width="1280" height="551" alt="The engineering grid scrolled to the car data column groups" loading="lazy"></div>
+          <figcaption>About 190 data points per car, grouped the way engineering reads them.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Job panel</b></div>
+            <img src="../../img/real/jhs-06-job-panel.jpg" width="1280" height="551" alt="One job's side panel with its configurations, cars and links" loading="lazy"></div>
+          <figcaption>One job’s panel, with links to its engineering folder and its documents in DocuWare.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Job panel · car data</b></div>
+            <img src="../../img/real/jhs-07-job-panel-car-data.jpg" width="1280" height="551" alt="The job panel showing one car's full data" loading="lazy"></div>
+          <figcaption>Every value for one car, side by side with the grid.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Parts search</b></div>
+            <img src="../../img/real/jhs-08-parts-search.jpg" width="1280" height="551" alt="A search by part number, listing every job that used the part" loading="lazy"></div>
+          <figcaption>Parts search: enter a part number and get every job that used it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>What the data can show</h2>
+      <div class="body">
+        <p class="lead">The search builder can chart any result over time. These are real monthly counts of elevator cars by engineering review date, for the three most common controller types. Hover a month to see its count.</p>
+        <div class="minis">
+        <figure class="mini">
+          <h3>Hydro<span>619 cars</span></h3>
+          <div class="plot"><svg viewBox="0 0 360 210" role="img" aria-label="Hydro controllers: cars per month, February to November 2026, peaking at 98 in Jun 2026. 619 cars in all.">
+            <g class="grid"><line x1="30" x2="346" y1="141.5" y2="141.5"/><line x1="30" x2="346" y1="99.0" y2="99.0"/><line x1="30" x2="346" y1="56.5" y2="56.5"/><line x1="30" x2="346" y1="14.0" y2="14.0"/></g><line class="base" x1="30" x2="346" y1="184.0" y2="184.0"/>
+            <g aria-hidden="true"><text x="24" y="187.5" text-anchor="end">0</text><text x="24" y="102.5" text-anchor="end">50</text><text x="24" y="17.5" text-anchor="end">100</text><text x="30.0" y="204" text-anchor="middle">Feb</text><text x="135.3" y="204" text-anchor="middle">May</text><text x="240.7" y="204" text-anchor="middle">Aug</text><text x="346.0" y="204" text-anchor="middle">Nov</text></g>
+            <path class="area" d="M30.0,184.0 L30.0,163.6 L65.1,148.3 L100.2,27.6 L135.3,65.0 L170.4,17.4 L205.6,34.4 L240.7,75.2 L275.8,75.2 L310.9,53.1 L346.0,127.9 L346.0,184.0 Z"/><polyline class="line" points="30.0,163.6 65.1,148.3 100.2,27.6 135.3,65.0 170.4,17.4 205.6,34.4 240.7,75.2 275.8,75.2 310.9,53.1 346.0,127.9"/>
+            <circle class="peak" cx="170.4" cy="17.4" r="4"/><text class="peak-label" x="170.4" y="8.4" text-anchor="middle">98</text>
+            <line class="hover-rule" x1="0" x2="0" y1="14" y2="184.0"/><circle class="hover-dot" r="5" cx="0" cy="0"/>
+            <g aria-hidden="true"><rect class="hit" x="30.0" y="14" width="17.6" height="170" data-x="30.0" data-y="163.6" data-v="12" data-m="Feb 2026"/><rect class="hit" x="47.6" y="14" width="35.1" height="170" data-x="65.1" data-y="148.3" data-v="21" data-m="Mar 2026"/><rect class="hit" x="82.7" y="14" width="35.1" height="170" data-x="100.2" data-y="27.6" data-v="92" data-m="Apr 2026"/><rect class="hit" x="117.8" y="14" width="35.1" height="170" data-x="135.3" data-y="65.0" data-v="70" data-m="May 2026"/><rect class="hit" x="152.9" y="14" width="35.1" height="170" data-x="170.4" data-y="17.4" data-v="98" data-m="Jun 2026"/><rect class="hit" x="188.0" y="14" width="35.1" height="170" data-x="205.6" data-y="34.4" data-v="88" data-m="Jul 2026"/><rect class="hit" x="223.1" y="14" width="35.1" height="170" data-x="240.7" data-y="75.2" data-v="64" data-m="Aug 2026"/><rect class="hit" x="258.2" y="14" width="35.1" height="170" data-x="275.8" data-y="75.2" data-v="64" data-m="Sep 2026"/><rect class="hit" x="293.3" y="14" width="35.1" height="170" data-x="310.9" data-y="53.1" data-v="77" data-m="Oct 2026"/><rect class="hit" x="328.4" y="14" width="17.6" height="170" data-x="346.0" data-y="127.9" data-v="33" data-m="Nov 2026"/></g>
+          </svg></div>
+        </figure>
+        <figure class="mini">
+          <h3>AC Vector<span>367 cars</span></h3>
+          <div class="plot"><svg viewBox="0 0 360 210" role="img" aria-label="AC Vector controllers: cars per month, February to November 2026, peaking at 58 in Aug 2026. 367 cars in all.">
+            <g class="grid"><line x1="30" x2="346" y1="141.5" y2="141.5"/><line x1="30" x2="346" y1="99.0" y2="99.0"/><line x1="30" x2="346" y1="56.5" y2="56.5"/><line x1="30" x2="346" y1="14.0" y2="14.0"/></g><line class="base" x1="30" x2="346" y1="184.0" y2="184.0"/>
+            <g aria-hidden="true"><text x="24" y="187.5" text-anchor="end">0</text><text x="24" y="102.5" text-anchor="end">50</text><text x="24" y="17.5" text-anchor="end">100</text><text x="30.0" y="204" text-anchor="middle">Feb</text><text x="135.3" y="204" text-anchor="middle">May</text><text x="240.7" y="204" text-anchor="middle">Aug</text><text x="346.0" y="204" text-anchor="middle">Nov</text></g>
+            <path class="area" d="M30.0,184.0 L30.0,163.6 L65.1,184.0 L100.2,93.9 L135.3,116.0 L170.4,114.3 L205.6,104.1 L240.7,85.4 L275.8,110.9 L310.9,97.3 L346.0,146.6 L346.0,184.0 Z"/><polyline class="line" points="30.0,163.6 65.1,184.0 100.2,93.9 135.3,116.0 170.4,114.3 205.6,104.1 240.7,85.4 275.8,110.9 310.9,97.3 346.0,146.6"/>
+            <circle class="peak" cx="240.7" cy="85.4" r="4"/><text class="peak-label" x="240.7" y="76.4" text-anchor="middle">58</text>
+            <line class="hover-rule" x1="0" x2="0" y1="14" y2="184.0"/><circle class="hover-dot" r="5" cx="0" cy="0"/>
+            <g aria-hidden="true"><rect class="hit" x="30.0" y="14" width="17.6" height="170" data-x="30.0" data-y="163.6" data-v="12" data-m="Feb 2026"/><rect class="hit" x="47.6" y="14" width="35.1" height="170" data-x="65.1" data-y="184.0" data-v="0" data-m="Mar 2026"/><rect class="hit" x="82.7" y="14" width="35.1" height="170" data-x="100.2" data-y="93.9" data-v="53" data-m="Apr 2026"/><rect class="hit" x="117.8" y="14" width="35.1" height="170" data-x="135.3" data-y="116.0" data-v="40" data-m="May 2026"/><rect class="hit" x="152.9" y="14" width="35.1" height="170" data-x="170.4" data-y="114.3" data-v="41" data-m="Jun 2026"/><rect class="hit" x="188.0" y="14" width="35.1" height="170" data-x="205.6" data-y="104.1" data-v="47" data-m="Jul 2026"/><rect class="hit" x="223.1" y="14" width="35.1" height="170" data-x="240.7" data-y="85.4" data-v="58" data-m="Aug 2026"/><rect class="hit" x="258.2" y="14" width="35.1" height="170" data-x="275.8" data-y="110.9" data-v="43" data-m="Sep 2026"/><rect class="hit" x="293.3" y="14" width="35.1" height="170" data-x="310.9" data-y="97.3" data-v="51" data-m="Oct 2026"/><rect class="hit" x="328.4" y="14" width="17.6" height="170" data-x="346.0" data-y="146.6" data-v="22" data-m="Nov 2026"/></g>
+          </svg></div>
+        </figure>
+        <figure class="mini">
+          <h3>AC Vector Gearless<span>354 cars</span></h3>
+          <div class="plot"><svg viewBox="0 0 360 210" role="img" aria-label="AC Vector Gearless controllers: cars per month, February to November 2026, peaking at 77 in Oct 2026. 354 cars in all.">
+            <g class="grid"><line x1="30" x2="346" y1="141.5" y2="141.5"/><line x1="30" x2="346" y1="99.0" y2="99.0"/><line x1="30" x2="346" y1="56.5" y2="56.5"/><line x1="30" x2="346" y1="14.0" y2="14.0"/></g><line class="base" x1="30" x2="346" y1="184.0" y2="184.0"/>
+            <g aria-hidden="true"><text x="24" y="187.5" text-anchor="end">0</text><text x="24" y="102.5" text-anchor="end">50</text><text x="24" y="17.5" text-anchor="end">100</text><text x="30.0" y="204" text-anchor="middle">Feb</text><text x="135.3" y="204" text-anchor="middle">May</text><text x="240.7" y="204" text-anchor="middle">Aug</text><text x="346.0" y="204" text-anchor="middle">Nov</text></g>
+            <path class="area" d="M30.0,184.0 L30.0,184.0 L65.1,178.9 L100.2,97.3 L135.3,80.3 L170.4,121.1 L205.6,100.7 L240.7,155.1 L275.8,110.9 L310.9,53.1 L346.0,156.8 L346.0,184.0 Z"/><polyline class="line" points="30.0,184.0 65.1,178.9 100.2,97.3 135.3,80.3 170.4,121.1 205.6,100.7 240.7,155.1 275.8,110.9 310.9,53.1 346.0,156.8"/>
+            <circle class="peak" cx="310.9" cy="53.1" r="4"/><text class="peak-label" x="310.9" y="44.1" text-anchor="end">77</text>
+            <line class="hover-rule" x1="0" x2="0" y1="14" y2="184.0"/><circle class="hover-dot" r="5" cx="0" cy="0"/>
+            <g aria-hidden="true"><rect class="hit" x="30.0" y="14" width="17.6" height="170" data-x="30.0" data-y="184.0" data-v="0" data-m="Feb 2026"/><rect class="hit" x="47.6" y="14" width="35.1" height="170" data-x="65.1" data-y="178.9" data-v="3" data-m="Mar 2026"/><rect class="hit" x="82.7" y="14" width="35.1" height="170" data-x="100.2" data-y="97.3" data-v="51" data-m="Apr 2026"/><rect class="hit" x="117.8" y="14" width="35.1" height="170" data-x="135.3" data-y="80.3" data-v="61" data-m="May 2026"/><rect class="hit" x="152.9" y="14" width="35.1" height="170" data-x="170.4" data-y="121.1" data-v="37" data-m="Jun 2026"/><rect class="hit" x="188.0" y="14" width="35.1" height="170" data-x="205.6" data-y="100.7" data-v="49" data-m="Jul 2026"/><rect class="hit" x="223.1" y="14" width="35.1" height="170" data-x="240.7" data-y="155.1" data-v="17" data-m="Aug 2026"/><rect class="hit" x="258.2" y="14" width="35.1" height="170" data-x="275.8" data-y="110.9" data-v="43" data-m="Sep 2026"/><rect class="hit" x="293.3" y="14" width="35.1" height="170" data-x="310.9" data-y="53.1" data-v="77" data-m="Oct 2026"/><rect class="hit" x="328.4" y="14" width="17.6" height="170" data-x="346.0" data-y="156.8" data-v="16" data-m="Nov 2026"/></g>
+          </svg></div>
+        </figure>
+        </div>
+        <details class="data">
+          <summary>Show the numbers as a table</summary>
+          <div class="table"><table>
+            <caption>Elevator cars per month by engineering review date</caption>
+            <thead><tr><th scope="col">Month</th><th class="num" scope="col">Hydro</th><th class="num" scope="col">AC Vector</th><th class="num" scope="col">AC Vector Gearless</th></tr></thead>
+            <tbody><tr><th scope="row">Feb 2026</th><td class="num">12</td><td class="num">12</td><td class="num">0</td></tr><tr><th scope="row">Mar 2026</th><td class="num">21</td><td class="num">0</td><td class="num">3</td></tr><tr><th scope="row">Apr 2026</th><td class="num">92</td><td class="num">53</td><td class="num">51</td></tr><tr><th scope="row">May 2026</th><td class="num">70</td><td class="num">40</td><td class="num">61</td></tr><tr><th scope="row">Jun 2026</th><td class="num">98</td><td class="num">41</td><td class="num">37</td></tr><tr><th scope="row">Jul 2026</th><td class="num">88</td><td class="num">47</td><td class="num">49</td></tr><tr><th scope="row">Aug 2026</th><td class="num">64</td><td class="num">58</td><td class="num">17</td></tr><tr><th scope="row">Sep 2026</th><td class="num">64</td><td class="num">43</td><td class="num">43</td></tr><tr><th scope="row">Oct 2026</th><td class="num">77</td><td class="num">51</td><td class="num">77</td></tr><tr><th scope="row">Nov 2026</th><td class="num">33</td><td class="num">22</td><td class="num">16</td></tr><tr><th scope="row">Total</th><td class="num"><b>619</b></td><td class="num"><b>367</b></td><td class="num"><b>354</b></td></tr></tbody>
+          </table></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Key decisions</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Every condition is checked one car at a time,</strong> so a multi-car job doesn’t match “Hydro with a Maxton valve” just because one car is a Hydro and another has the valve.</li>
+          <li><strong>Rules live in config files, not code.</strong> Field decoding and column definitions are files admins can edit, and new field types are queued for review automatically.</li>
+          <li><strong>Built for locked-down PCs:</strong> no admin rights and nothing for IT to install. A local launcher copies the program down about 13× faster than running it off the network share, and keeps working if the share is down.</li>
+          <li><strong>Secure by default:</strong> the app’s local server answers only on the user’s own PC with a per-session key, job files are parsed with protections against hostile XML, and admin functions are limited to named admins.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Bringing the team on board</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Built with the people who use it.</strong> An engineer who relies on the list every day was my end-user partner, defining the columns and screens engineers actually need.</li>
+          <li><strong>A cutover path inside the tool:</strong> a column-by-column comparison against the old spreadsheet, a parallel run where engineers flag mismatches, and migration of their names, dates and notes.</li>
+          <li><strong>Easy to start and share.</strong> It opens from a desktop shortcut and updates itself, and saved searches are links colleagues click to open.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Stack</h2>
+      <div class="body">
+        <ul class="chips"><li>Python</li><li>SQLite</li><li>PyInstaller</li><li>defusedxml</li><li>openpyxl</li><li>pywin32</li><li>HTML / JavaScript</li><li>Tacton CPQ</li><li>DocuWare</li><li>Windows Task Scheduler</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>See the numbers</h2>
+      <div class="body">
+        <div class="numbers">
+          <ul>
+            <li><b>1,830</b><span>elevator cars from 1,110 jobs, searchable in one place</span></li>
+            <li><b>~345,000</b><span>values kept current every night, with no manual data entry</span></li>
+            <li><b><a href="../../portfolio/#c6">~$85K</a></b><span>a year in time freed (estimate)</span></li>
+          </ul>
+          <p><a href="../../portfolio/#c6">How these figures were worked out</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="pager" aria-label="More case studies">
+    <a class="prev" href="../power-reports/"><small>Previous</small><b>Power and heat-loss reports</b></a>
+    <a class="next" href="../quote-forms/"><small>Next</small><b>Quote request forms</b></a>
+  </nav>
+</div>
+
+<section class="band contact contact--slim" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Want to see it run?</h2>
+    <p>I’m happy to walk you through this tool in 20 minutes, or talk about a slow process of your own.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:christianfreed@gmail.com?subject=Walkthrough%3A%20Job%20History%20Search">Book a walkthrough</a>
+      <a class="btn btn--ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Christian Freed</span>
+    <span>Real screens have customer, job and product details replaced with placeholders. Figures come from real use of these tools.</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

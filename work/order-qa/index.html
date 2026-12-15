@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order QA app with OCR and handwriting AI · Christian Freed</title>
+<meta name="description" content="A desktop app that checks every order against the customer's data form and the CPQ configuration with 1,929 rules. Order checks 57% faster.">
+<link rel="canonical" href="https://christianfreed.com/work/order-qa/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Order QA app with OCR and handwriting AI · Christian Freed">
+<meta property="og:description" content="Checks every order against two sources of truth with 1,929 rules. Order checks 57% faster.">
+<meta property="og:url" content="https://christianfreed.com/work/order-qa/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="../../">Christian Freed</a>
+    <a class="l" href="../../#work">Work</a>
+    <a class="l opt" href="../../#how">How I work</a>
+    <a class="l opt" href="../../#side">Side projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../../#work">All work</a>
+    <p class="meta"><span class="team">Sales engineering</span><span class="pill pill--live">In daily use</span></p>
+    <h1>Order QA app with OCR and handwriting AI</h1>
+    <p class="sum">A desktop app that checks every order against two sources of truth, the customer’s data form and the CPQ configuration, and flags mismatches and missing information before the order reaches engineering.</p>
+    <figure class="art">
+      <img src="../../img/gemini/order-qa.png" alt="Illustration: two documents side by side, with matching fields linked and one mismatch highlighted">
+      <figcaption class="ph"><b>Illustration coming</b><span>G3 · img/gemini/order-qa.png</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="headline">
+    <span class="n">57%</span>
+    <div><p class="t">faster order checks</p><p class="c">From about 75 minutes to 32 per order, with 1,929 rules run on every one. The same team can now check 2.3× as many orders.</p></div>
+  </div>
+
+  <div class="sections">
+    <section class="sec">
+      <h2>The problem</h2>
+      <div class="body">
+        <p>Order errors were being caught late, by engineering. Each order has a customer data form (AC traction, DC traction or hydraulic) with hundreds of fields, and a matching configuration exported from the CPQ system as XML.</p>
+        <p>Sales engineers compared the two by hand. It was slow, it varied from reviewer to reviewer, and it was easy to get wrong on long or multi-car jobs.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>How it works</h2>
+      <div class="body">
+        <ol class="flow" style="--n:5">
+          <li><b>Detect the form</b><span>AC traction, DC traction or hydraulic</span></li>
+          <li><b>Read the PDF</b><span>Fillable fields, targeted OCR for scans, or a trained model for handwriting</span></li>
+          <li><b>Read the CPQ export</b><span>Both sources land in one SQLite database</span></li>
+          <li><b>Validate and compare</b><span>1,929 rules, kept in spreadsheets</span></li>
+          <li class="check"><b>Flagged items only</b><span>Color-coded results the reviewer can export</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>What I built</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>The checker</strong>, a desktop app for reviewers: it reads the PDF and the CPQ XML into one database, validates the form, compares the two and shows color-coded results.</li>
+          <li><strong>An OCR fallback</strong> for flattened or scanned forms. It crops known field locations, scores checkboxes by ink density, and sends low-confidence fields to a review screen.</li>
+          <li><strong>A handwriting path</strong>: an Azure Document Intelligence model trained on labeled versions of all three form templates.</li>
+          <li><strong>A CPQ field explorer</strong>: every CPQ export in one database, served through an offline, single-file dashboard with search, field grouping and Excel export.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Key decisions</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Rules live in spreadsheets, not code.</strong> The comparison rules, validation rules and OCR field locations are CSV files the business can edit without a developer.</li>
+          <li><strong>The comparison follows real order structure:</strong> rules that apply only when a related option is chosen, checks across every car, front and rear doors, and fallback fields.</li>
+          <li><strong>Targeted OCR over full-page OCR</strong>, which proved far more accurate on these forms.</li>
+          <li><strong>Safe by design.</strong> Cloud credentials stay in local environment variables, never on the shared drive, and formulas in rule files run through a restricted parser.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--full">
+      <h2>Problems solved along the way</h2>
+      <div class="body">
+        <p class="lead">Most of the hard problems were about what the data means, not about code.</p>
+        <div class="table">
+          <table>
+            <caption>Problem, cause and fix</caption>
+            <thead><tr><th>Problem</th><th>Root cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Unchecked boxes passing validation</td><td>The PDF stores an unchecked box as “/Off”, which the rules read as a filled-in value</td><td>Separate blank logic for validation and for comparison</td></tr>
+              <tr><td>False “mismatch” and “missing” flags</td><td>Unchecked boxes compared against CPQ fields that legitimately don’t exist</td><td>An unchecked box with no CPQ field counts as agreement</td></tr>
+              <tr><td>Numbers failing to match</td><td>The CPQ system exports some numbers with commas</td><td>Normalize number formats before comparing</td></tr>
+              <tr><td>Rules silently not firing</td><td>Stray spaces and tabs in rule files edited in Excel</td><td>Strip whitespace on load, so people can keep editing in Excel</td></tr>
+              <tr><td>OCR inventing text in empty boxes</td><td>Tesseract returns noise when given a blank crop</td><td>Check for a blank field before running OCR</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Bringing the team on board</h2>
+      <div class="body">
+        <ul class="list">
+          <li><strong>Started with the reviewers.</strong> I gathered the sales engineers’ requirements and mapped their manual review before building anything.</li>
+          <li><strong>Pilot, then train.</strong> A small group first, then hands-on demos and a written user guide for the whole team.</li>
+          <li><strong>Nothing to install.</strong> It ships as a standalone app launched from a shortcut, so no one needs Python.</li>
+          <li><strong>A second check, not a replacement.</strong> Reviewers kept control, and action buttons stay locked until the file check has run.</li>
+          <li><strong>An improvement log</strong> where sales engineers report bugs and gaps feeds each round of changes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Stack</h2>
+      <div class="body">
+        <ul class="chips"><li>Python</li><li>SQLite</li><li>tkinter</li><li>pypdf</li><li>PyMuPDF</li><li>Tesseract OCR</li><li>Azure Document Intelligence</li><li>sql.js</li><li>SheetJS</li><li>V9 / V11 ERP</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>See the numbers</h2>
+      <div class="body">
+        <div class="numbers">
+          <ul>
+            <li><b>~49 hrs</b><span>a week freed across three sales engineers</span></li>
+            <li><b><a href="../../portfolio/#c2">~$145K</a></b><span>a year in sales engineering time</span></li>
+          </ul>
+          <p><a href="../../portfolio/#c2">How these figures were worked out</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="pager" aria-label="More case studies">
+    <a class="prev" href="../quote-automation/"><small>Previous</small><b>AI request-to-quote automation</b></a>
+    <a class="next" href="../power-reports/"><small>Next</small><b>Power and heat-loss reports</b></a>
+  </nav>
+</div>
+
+<section class="band contact contact--slim" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Want to see it run?</h2>
+    <p>I’m happy to walk you through this tool in 20 minutes, or talk about a slow process of your own.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:christianfreed@gmail.com?subject=Walkthrough%3A%20Order%20QA%20app">Book a walkthrough</a>
+      <a class="btn btn--ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Christian Freed</span>
+    <span>Real screens have customer, job and product details replaced with placeholders. Figures come from real use of these tools.</span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
