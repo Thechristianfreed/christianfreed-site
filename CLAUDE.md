@@ -13,7 +13,8 @@ Christian Freed's personal site: a showcase of the automation and AI tools he ha
 - White background, near-black ink #15171A, and cobalt #2A54D6 as the one accent. Coral #FF6F59, amber #C98A00 and violet #7A5CF0 are for illustration accents only.
 - Fonts: Anton for the name and big numbers; Inter Tight and Inter for text.
 - **No green, especially "techy" green.** (portfolio/index.html uses a teal palette; that's the old PDF styling, not the site's.)
-- No icon clip-art. Every card gets a Gemini illustration (img/gemini/) or a real, sanitized screenshot (img/real/), never presented as anything other than what it is.
+- No icon clip-art. Every card gets a scrapbook scene (img/scenes/), a Gemini illustration (img/gemini/) or a real, sanitized screenshot (img/real/), never presented as anything other than what it is.
+- **Scrapbook scenes (Christian's pick, Dec 14):** the Rubber Necker look. Photo cutouts with an off-white paper border and a drop shadow, Christian's real head (from the Rubber Necker cast) on AI-generated figures, and cut-paper bursts and sparkles in amber, coral, cobalt and violet, on a warm paper background. Each scene shows Christian doing the work the tool takes over. Gemini drew only stand-in figures and props; his head is put on locally. Alt text says it is a collage. Quote automation is done (frantic with a wheelbarrow of paper, then a machine, then relaxed with the RFQ); roll the look out to the other tools once Christian is happy with it. Sources and scripts: private/avatar/ and private/tools/scenes/.
 
 ## Content rules from Christian (all binding)
 - **Job History Search:** built with an engineer who was the end-user collaborator. Call him "an engineer" (Christian has OK'd using his first name, which is in private/REDACTION_NOTES.md). Never his last name. The "about 30 hours a week freed, about $85K a year" estimate is approved for this case only. The portfolio's $880K–$990K headline total does not include it.
@@ -34,7 +35,8 @@ Christian Freed's personal site: a showcase of the automation and AI tools he ha
 | portfolio/index.html | The automation portfolio: the source for all case-study text and figures. |
 | BRIEF.md | The rebuild plan, the Gemini prompts, the audit fixes and the open questions. |
 | img/real/ | Real screenshots that are **clean and safe to publish**. Redacted Dec 14: every customer, job, contractor and product name is a placeholder. The unredacted originals are in private/originals/img-real/ and the script that cleaned them is private/tools/redact_screenshots.py. |
-| img/gemini/ | Christian drops the nine Gemini images here (G1–G9 file names in BRIEF.md). |
+| img/gemini/ | The nine Gemini illustrations (G1–G9 file names in BRIEF.md). Being replaced by scrapbook scenes, one tool at a time. |
+| img/scenes/ | Scrapbook scenes, 1920×1080 progressive JPEG, built by private/tools/scenes/compose.py. |
 | data/jhs-trend-by-controller-version.json | Real monthly counts from Job History Search, to draw a trend chart in the site's own style. |
 | data/output-tracker-sample-data.xlsx | The output tracker with sample data (fake reps, jobs and prices). |
 | private/ | Real work documents with customer data. **Never commit, never publish, never copy into img/ as-is.** See private/REDACTION_NOTES.md. |
@@ -53,7 +55,7 @@ All are 1280–1422 px wide. Show them inside a simple browser-style frame, and 
 ## Status at handoff (Dec 14, 2026)
 - Captured: Job History Search (above), Tacton (above), and the full case 1 paper trail in private/case1 (31-page spec → filled RFQ → evidence table → 7-page estimate).
 - Coming later from Christian: order QA app screenshots and user guide, and the CPQ field explorer HTML (they go in private/case2/), plus the rfq-anonymizer repo zip, with its synthetic before/after image and sample output (into private/rfq-anonymizer/).
-- Waiting on: the nine Gemini images.
+- Done: the nine Gemini images (img/gemini/), and the first scrapbook scene, quote automation (img/scenes/).
 
 ## Open questions for Christian
 Ask these when they block the work, not all at once.
