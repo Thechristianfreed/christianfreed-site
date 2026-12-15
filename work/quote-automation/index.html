@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI request-to-quote automation · Christian Freed</title>
-<meta name="description" content="AI agents that read long technical specs, fill a request form with a source for every value, and build the quote in the CPQ system. 4× the requests processed a day.">
+<meta name="description" content="AI agents that read everything a quote request arrives with, from email threads and 200-page specs to drawings, data sheets and nameplate photos, build an accurate RFQ with a source for every value, and enter the quote in the CPQ system. 4× the requests processed a day.">
 <link rel="canonical" href="https://christianfreed.com/work/quote-automation/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI request-to-quote automation · Christian Freed">
-<meta property="og:description" content="AI agents that read long technical specs and build the quote in the CPQ system. 4× the requests processed a day.">
+<meta property="og:description" content="AI agents that read the emails, specs, drawings and photos behind every quote request, and build the quote in the CPQ system. 4× the requests processed a day.">
 <meta property="og:url" content="https://christianfreed.com/work/quote-automation/">
 <meta property="og:image" content="https://christianfreed.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,9 +41,9 @@
     <a class="crumb" href="../../#work">All work</a>
     <p class="meta"><span class="team">Sales</span><span class="pill pill--live">In daily use</span></p>
     <h1>AI request-to-quote automation</h1>
-    <p class="sum">AI agents read the technical documents sales reps send in, fill a structured request form with a source for every value, and build the quote in the CPQ system through the browser.</p>
+    <p class="sum">AI agents read everything a request arrives with, from the email thread to specs, drawings, data sheets and site photos. They turn it into an accurate RFQ with a source for every value, flag where the sources contradict each other, and build the quote in the CPQ system through the browser.</p>
     <figure class="art">
-      <img src="../../img/gemini/quote-automation.jpg" alt="Illustration: a thick specification binder whose pages flow into a tidy, filled-in quote form">
+      <img src="../../img/gemini/quote-automation.jpg" alt="Illustration: an email and a thick specification ride a conveyor into a filled-in form with one item flagged, then into stacked configurator blocks">
       <figcaption class="ph"><b>Illustration coming</b><span>G2 · img/gemini/quote-automation.jpg</span></figcaption>
     </figure>
   </div>
@@ -59,8 +59,9 @@
     <section class="sec">
       <h2>The problem</h2>
       <div class="body">
-        <p>Quote requests arrive with specifications of 90 to 200 pages, formatted differently by every consultant. The few dozen values that matter are scattered through them, and each one then had to be re-keyed into the configure-price-quote (CPQ) system by hand.</p>
-        <p>The work also has real judgment calls, and a confident wrong value costs more than a slow right one. So the automation had to know when not to answer.</p>
+        <p>Requests don’t arrive as one clean specification. They come as email threads from installers, sales reps and customers, and the attachments can be anything: specifications of 90 to 200 pages formatted differently by every consultant, customer RFQs, equipment data sheets, electrical drawings, building plans, motor data sheets, site photos, and phone photos of motor nameplates.</p>
+        <p>The few dozen values that matter are scattered across all of it, and the sources often disagree: the email says one thing, the spec another, the nameplate photo a third. Each value had to be found by hand, reconciled, and re-keyed into the configure-price-quote (CPQ) system.</p>
+        <p>The work also has real judgment calls, and a confident wrong value costs more than a slow right one. So the automation had to catch the contradictions and know when not to answer.</p>
       </div>
     </section>
 
@@ -68,10 +69,10 @@
       <h2>How it works</h2>
       <div class="body">
         <ol class="flow" style="--n:6">
-          <li><b>Email intake</b><span>Apps Script watches the inbox and files each request</span></li>
-          <li><b>Job queue</b><span>Numbered job folders, first in, first out</span></li>
-          <li><b>Python triage</b><span>Only the relevant pages of a long PDF move on, as text</span></li>
-          <li><b>Extraction agent</b><span>Fills the request form and sources every value</span></li>
+          <li><b>Email intake</b><span>Each request and every attachment filed into a numbered job folder</span></li>
+          <li><b>Python triage</b><span>Long PDFs cut to the relevant pages, as text</span></li>
+          <li><b>Extraction agent</b><span>Reads the emails, documents, drawings and photos, and fills the RFQ</span></li>
+          <li><b>Cross-check</b><span>Values compared across sources; contradictions flagged, not guessed</span></li>
           <li><b>Browser agent</b><span>Builds each configuration in the CPQ system and generates the quote</span></li>
           <li class="check"><b>Exception review</b><span>A person checks only what was flagged</span></li>
         </ol>
@@ -82,9 +83,10 @@
       <h2>What I built</h2>
       <div class="body">
         <ul class="list">
-          <li><strong>An email intake</strong> in Apps Script that files each request and its useful attachments into a numbered job folder, and moves folders along by a status marker.</li>
+          <li><strong>An email intake</strong> in Apps Script that files each request and every attachment into a numbered job folder, first in, first out, and moves folders along by a status marker.</li>
           <li><strong>A triage script</strong> in Python that keyword-scores every page of a long PDF and passes only the relevant ones to the AI step.</li>
-          <li><strong>An extraction agent</strong> that identifies the product type, fills the matching request form, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+          <li><strong>An extraction agent</strong> that reads the whole request: the email thread from installers, reps and customers, and every attachment, from customer RFQs, specs, data sheets, electrical drawings and building plans to motor data sheets, site photos and photos of motor nameplates. It identifies the product type, fills the matching RFQ, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+          <li><strong>Cross-checking across sources.</strong> When the email, the spec, a drawing and a nameplate photo disagree, the conflict is flagged with each source cited, instead of one value being picked silently.</li>
           <li><strong>A browser agent</strong> that finds the right account, creates the opportunity, builds one configuration per car or car group, adds alternates and generates the quote.</li>
           <li><strong>Scheduled runs</strong> with a structured handoff file between agents, one shared house-rules file every step reads first, and guards against duplicate jobs.</li>
           <li><strong>A link to the manufacturing ERP</strong>, so quote data can flow on without re-keying, and estimates can later be compared against actual cost.</li>
@@ -104,7 +106,7 @@
         <figure>
           <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Product Configurator · Manage Cars</b></div>
             <img src="../../img/real/tacton-02-manage-cars.jpg" width="1404" height="583" alt="The Manage Cars step: hoistway rating, group name, number of cars and number of landings" loading="lazy"></div>
-          <figcaption>Manage Cars: the group, car count and landings, taken from the filled request form.</figcaption>
+          <figcaption>Manage Cars: the group, car count and landings, taken from the filled RFQ.</figcaption>
         </figure>
         <figure>
           <div class="frame"><div class="bar"><i></i><i></i><i></i><b>Product Configurator · result</b></div>
@@ -117,8 +119,9 @@
             <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Basis</th></tr></thead>
             <tbody>
               <tr><td>Job type</td><td>Hydraulic</td><td><span class="tag tag--exp">Explicit</span></td><td>Spec section on hydraulic elevator equipment</td></tr>
-              <tr><td>Pump motor HP</td><td>Chart value</td><td><span class="tag tag--inf">Inferred</span></td><td>Not stated; sized from the speed and capacity chart</td></tr>
-              <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag tag--inf">Inferred</span></td><td>Spec is silent; flagged for review</td></tr>
+              <tr><td>Motor voltage</td><td>208 V</td><td><span class="tag tag--exp">Explicit</span></td><td>Motor nameplate photo, matching the electrical drawing</td></tr>
+              <tr><td>Pump motor HP</td><td>Needs confirmation</td><td><span class="tag tag--inf">Conflict</span></td><td>The spec and the nameplate photo disagree; both cited and flagged for review</td></tr>
+              <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag tag--inf">Inferred</span></td><td>Spec and emails are silent; flagged for review</td></tr>
             </tbody>
           </table>
         </div>
@@ -140,8 +143,8 @@
       <h2>Trust and cost</h2>
       <div class="body">
         <ul class="list">
-          <li><strong>Flag, don’t guess.</strong> Values the documents can’t settle are flagged, and each run’s notification lists the open items.</li>
-          <li><strong>A paper trail for every quote.</strong> Each job leaves a filled form, an evidence table, a result record and a handoff file.</li>
+          <li><strong>Flag, don’t guess.</strong> Values the documents can’t settle, and values the sources disagree on, are flagged, and each run’s notification lists the open items.</li>
+          <li><strong>A paper trail for every quote.</strong> Each job leaves a filled RFQ, an evidence table, a result record and a handoff file.</li>
           <li><strong>The right model for each step.</strong> Extraction runs on Opus, CPQ entry on Sonnet, and a Selenium script can take over entry at no model cost at all.</li>
         </ul>
       </div>
