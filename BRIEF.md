@@ -61,7 +61,7 @@ Cards and heroes use Gemini illustrations in one shared style, so the page reads
 | Where | Visual | Source |
 | --- | --- | --- |
 | Origin story | An estimator's desk turning into automated tools | Gemini G1 |
-| AI request-to-quote | Christian frantic with a wheelbarrow of paper, a machine, then Christian relaxed with the finished RFQ | Scrapbook scene img/scenes/quote-automation.jpg (card, hero; replaces G2); real evidence table with sample rows (page) |
+| AI request-to-quote | Christian frantic with a wheelbarrow of paper, Christian Freed's Quote-O-Matic printing a Completed Estimate, then Christian in a suit with the estimate and a World's #2 Automator mug | Scrapbook scene img/scenes/quote-automation.jpg (card, hero; replaces G2); real evidence table with sample rows (page) |
 | Order QA app | Two documents compared under a lens, flags raised | Gemini G3 (card); real app screenshot with a sample order (page) |
 | Power and heat-loss reports | Controller cabinet, energy lines, a one-page report, a stopwatch | Gemini G4 (card); real report page for a sample job (page) |
 | Job History Search | Paper folders becoming a searchable grid | Gemini G5 (card); real app screenshot with job names blurred (page) |
