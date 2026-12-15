@@ -71,7 +71,7 @@
       var host = fig.closest('.scene-host') || fig.parentNode;
       var btn = host.querySelector('.scene-toggle');
       var label = btn && btn.querySelector('.sr');
-      var timer = 0, started = false, visible = false, cut = false;
+      var timer = 0, started = false, visible = false, cut = false, pending = false;
       // lazy images inside a clip may never be fetched, so once the scene is in view, ask for all of them
       var ready = null;
       var load = function () {
@@ -105,9 +105,11 @@
         visible = entries[0].isIntersecting;
         fig.classList.toggle('offscreen', !visible);
         if (!visible && fig.classList.contains('play')) { clearTimeout(timer); cut = true; }
-        if (visible && !fig.classList.contains('paused') && (!started || cut)) {
-          started = true;
-          load().then(function () { if (visible) play(); });
+        // only count it as started once it really plays: if the visitor scrolls away while the
+        // images are still loading, the next time it comes into view it tries again
+        if (visible && !fig.classList.contains('paused') && (!started || cut) && !pending) {
+          pending = true;
+          load().then(function () { pending = false; if (visible && (!started || cut)) play(); });
         }
       }, { threshold: 0.45 }).observe(fig);
     });
@@ -127,7 +129,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var btn = hero.querySelector('.hh-toggle');
     var label = btn && btn.querySelector('.sr');
-    var INTRO = 2000, timer = 0, started = false, visible = false, cut = false;
+    var INTRO = 2000, timer = 0, started = false, visible = false, cut = false, pending = false;
     var imgs = function () {
       return Promise.all(Array.prototype.map.call(hero.querySelectorAll('.hh-L'), function (img) {
         if (img.currentSrc.indexOf('data:') === 0) return null;
@@ -161,9 +163,9 @@
       visible = entries[0].isIntersecting;
       hero.classList.toggle('hh-off', !visible);
       if (!visible && hero.classList.contains('hh-play')) { clearTimeout(timer); cut = true; }
-      if (visible && !hero.classList.contains('hh-paused') && (!started || cut)) {
-        started = true;
-        load().then(function () { if (visible && !hero.classList.contains('hh-paused')) play(); });
+      if (visible && !hero.classList.contains('hh-paused') && (!started || cut) && !pending) {
+        pending = true;   // started is set by play() itself, so scrolling away mid-load retries later
+        load().then(function () { pending = false; if (visible && !hero.classList.contains('hh-paused') && (!started || cut)) play(); });
       }
     }, { threshold: 0.3 }).observe(hero.querySelector('.name'));
   })();
