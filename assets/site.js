@@ -114,6 +114,61 @@
   })();
   // scenes: end
 
+  // scene-hh: start
+
+  // Homepage hero: one short intro (a roller pass that leaves "Freed" glossy, the crane's cables go taut)
+  // once the hero is in view and the fonts are in, then two tiny idle loops that end by themselves.
+  // Paused off screen; the button pauses it and pressing it again plays the intro from the start.
+  // With reduced motion (or no JS) the hero shows the final still.
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero || !hero.querySelector('.hh-paint')) return;
+    if (!window.IntersectionObserver || !window.matchMedia) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var btn = hero.querySelector('.hh-toggle');
+    var label = btn && btn.querySelector('.sr');
+    var INTRO = 2000, timer = 0, started = false, visible = false, cut = false;
+    var imgs = function () {
+      return Promise.all(Array.prototype.map.call(hero.querySelectorAll('.hh-L'), function (img) {
+        if (img.currentSrc.indexOf('data:') === 0) return null;
+        return img.decode ? img.decode().catch(function () {}) : null;
+      }));
+    };
+    var ready = null;
+    var load = function () { return ready || (ready = Promise.all([document.fonts ? document.fonts.ready : null, imgs()])); };
+    var play = function () {
+      started = true; cut = false;
+      hero.classList.remove('hh-play', 'hh-idle');
+      hero.classList.add('hh-armed');
+      void hero.offsetWidth;
+      hero.classList.remove('hh-armed');
+      hero.classList.add('hh-play');
+      clearTimeout(timer);
+      timer = setTimeout(function () { hero.classList.remove('hh-play'); hero.classList.add('hh-idle'); }, INTRO);
+    };
+    hero.classList.add('hh-armed');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var paused = hero.classList.toggle('hh-paused');
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        if (label) label.textContent = paused ? 'Play animation from the start' : 'Pause animation';
+        if (paused) { clearTimeout(timer); cut = hero.classList.contains('hh-play'); }   // hold this frame
+        else play();
+      });
+    }
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      hero.classList.toggle('hh-off', !visible);
+      if (!visible && hero.classList.contains('hh-play')) { clearTimeout(timer); cut = true; }
+      if (visible && !hero.classList.contains('hh-paused') && (!started || cut)) {
+        started = true;
+        load().then(function () { if (visible && !hero.classList.contains('hh-paused')) play(); });
+      }
+    }, { threshold: 0.3 }).observe(hero.querySelector('.name'));
+  })();
+  // scene-hh: end
+
   // Footer year.
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
