@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christian Freed</title>
+<meta name="claude:search" content="A personal website for an automation engineer and implementation specialist. Visitors browse work tools built for sales, engineering and customers, open a short case study for each, and see side projects such as a 3D house model, browser games and a coloring book business. Bold condensed name with floating tilted project cards over a sage green page, in the style of a designer portfolio.">
+<meta name="description" content="Christian Freed builds automation and AI tools for sales, engineering and operations teams, and gets those teams to use them.">
+<link rel="canonical" href="https://christianfreed.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171a,#eef0f3);--soft:light-dark(#5b6068,#a3a9b3);--line:light-dark(#e3e5e9,#2a2e36);--brand:light-dark(#2a54d6,#8aa6ff);--panel:light-dark(#f4f5f7,#1b1e24);--band:light-dark(#15171a,#0a0b0d);--card:light-dark(#ffffff,#1b1e24);--yel:#ffc928;--blu:#2a54d6;--cor:#ff6f59;--amb:#c98a00;--vio:#7a5cf0;--ghost:light-dark(#eceef1,#23272e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:clamp(14px,3vw,32px)}
+.mark{font:800 19px/1 "Inter Tight",sans-serif;text-decoration:none;color:var(--ink);margin-right:auto}
+.mark span{display:block}
+nav a.l{text-decoration:none;font-weight:500;color:var(--ink)}
+nav a.l:hover{color:var(--brand)}
+@media(max-width:560px){nav a.l.opt{display:none}}
+@media(max-width:430px){nav a.l.o2{display:none}}
+nav .btn{white-space:nowrap}
+</style>
+<nav aria-label="Site"><div class="in">
+  <a class="mark" href="#top"><span>Christian</span><span>Freed.</span></a>
+  <a class="l" href="#work">Work</a>
+  <a class="l o2" href="#about">About</a>
+  <a class="l opt" href="#projects">Side projects</a>
+  <a class="btn" href="#contact">Get in touch</a>
+</div></nav>
+
+<style>
+.hero{position:relative;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px);overflow:hidden}
+.stage{position:relative;max-width:1240px;margin:0 auto;min-height:clamp(420px,52vw,640px);display:grid;place-items:center}
+.who{text-align:center;position:relative;z-index:2}
+.who .role{font:600 clamp(14px,1.6vw,17px) Inter,sans-serif;color:var(--soft)}
+.big{font:400 clamp(64px,13vw,190px)/.88 Anton,Impact,"Arial Narrow",sans-serif;color:var(--ink);letter-spacing:.005em;margin:.12em 0 .1em}
+.ghostline{font:400 clamp(40px,8.4vw,124px)/.9 Anton,Impact,sans-serif;color:var(--ghost);margin-top:.1em}
+.card{position:absolute;z-index:3;width:clamp(120px,17vw,230px);aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(20,22,26,.2);text-decoration:none;display:block;animation:bob 7s ease-in-out infinite}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.t{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font:800 clamp(15px,1.7vw,21px)/1.1 "Inter Tight",sans-serif}
+.card.t svg{position:absolute;inset:14px 14px auto auto;width:42%;opacity:.95}
+.card:hover{animation-play-state:paused;transform:scale(1.04) rotate(0)!important;z-index:4}
+@keyframes bob{50%{translate:0 -10px}}
+.c1{left:0;top:4%;rotate:-9deg}
+.c2{right:1%;top:0;rotate:7deg;animation-delay:-2s}
+.c3{left:7%;bottom:2%;rotate:6deg;animation-delay:-4s}
+.c4{right:6%;bottom:4%;rotate:-6deg;animation-delay:-1s}
+.c5{left:40%;bottom:-6%;rotate:-3deg;width:clamp(110px,14vw,180px);animation-delay:-3s}
+@media(max-width:700px){.stage{min-height:0;display:block}.who{padding:150px 0 140px}.card{width:118px}.c1{top:0;left:-4px}.c2{top:6px;right:-4px}.c3{bottom:0;left:4%}.c4{bottom:6px;right:2%}.card.c5{display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="stage">
+    <a class="card c1 t" href="#w-quote" style="background:var(--blu)"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="4" width="30" height="40" rx="3" fill="#fff" opacity=".92"/><path d="M12 14h18M12 21h18M12 28h12" stroke="#2a54d6" stroke-width="3"/><path d="M34 40l8 8 14-18" stroke="#ffc928" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>AI request-to-quote automation</a>
+    <a class="card c2 t" href="#w-qa" style="background:var(--cor)"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="6" width="44" height="48" rx="4" fill="#fff" opacity=".92"/><path d="M15 20l4 4 7-8M15 36l4 4 7-8" stroke="#ff6f59" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 20h13M32 36h13" stroke="#15171a" stroke-width="3"/></svg>Order QA app</a>
+    <a class="card c3 t" href="#w-jhs" style="background:light-dark(#15171a,#2e333b)"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="5"/><path d="M35 35l15 15" stroke="#ffc928" stroke-width="7" stroke-linecap="round"/></svg>Job History Search</a>
+    <a class="card c4 t" href="#w-power" style="background:var(--amb)"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M34 4L12 34h14l-4 22 24-32H32z" fill="#fff"/></svg>Power reports in under a minute</a>
+    <a class="card c5 t" href="#w-anon" style="background:var(--vio)"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l20 8v16c0 14-9 22-20 28C19 50 10 42 10 28V12z" fill="#fff" opacity=".92"/><path d="M21 30l6 6 12-13" stroke="#7a5cf0" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>Data anonymizer</a>
+    <div class="who">
+      <p class="role">Automation engineer and implementation specialist</p>
+      <h1 class="big">Christian Freed</h1>
+      <p class="ghostline" aria-hidden="true">Automation &amp; AI</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.intro .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:end;border-top:1.5px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.intro h2{font-size:clamp(36px,5vw,58px)}
+.intro .hey{font-weight:500;color:var(--soft);margin-bottom:8px}
+.intro p.lede{font-size:clamp(17px,1.5vw,19px);max-width:60ch}
+.intro .total{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.intro .total b{font:800 clamp(30px,3.4vw,42px)/1 "Inter Tight",sans-serif;color:var(--brand)}
+.intro .acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.intro .in{grid-template-columns:1fr}}
+</style>
+<section class="band intro" aria-labelledby="hey-h" style="padding-top:8px">
+  <div class="in">
+    <div>
+      <p class="hey">Hey there,</p>
+      <h2 id="hey-h">I'm Christian. I build the tools a team actually uses.</h2>
+    </div>
+    <div>
+      <p class="lede">At an elevator equipment manufacturer, I design, build and roll out automation and AI tools for sales, sales engineering, engineering and the customers who send requests in. I start with the people who will use each tool, pilot it, train them and fit it into how they already work.</p>
+      <p class="total"><b>$880K–$990K a year</b><span>in time freed and hiring avoided by three of those tools</span></p>
+      <div class="acts"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Let's talk</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--band);color:#fff}
+.work h2,.projects h2,.about h2{font-size:clamp(34px,4.6vw,52px)}
+.work .sub{color:#c4c8cf;max-width:62ch;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:18px;margin-top:clamp(24px,3vw,40px)}
+.tool{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;border:0;font:inherit;cursor:pointer;transition:transform .15s}
+.tool:hover{transform:translateY(-3px)}
+.tool .tm{font:500 14px Inter,sans-serif;color:var(--soft)}
+.tool .num{font:400 clamp(44px,4.6vw,60px)/1 Anton,Impact,sans-serif;color:var(--k);margin:4px 0}
+.tool h3{font-size:21px}
+.tool .r{color:var(--soft);font-size:15px}
+.tool .shot{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:6px}
+.tool .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--brand)}
+</style>
+<section class="band work" id="work" aria-labelledby="work-h">
+  <div class="in">
+    <h2 id="work-h">Work</h2>
+    <p class="sub">Tools and business work built for sales, engineering, estimating, preconstruction and the customers who send requests in. Customer, job and pricing details are left out. Open any card for the short case study.</p>
+    <div class="grid" id="tools"></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--panel)}
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);margin-top:28px}
+
+.about .bio{font-size:17.5px;display:grid;gap:14px;max-width:60ch;align-content:start}
+.jobs{display:grid;gap:0;border-top:1.5px solid var(--line)}
+.job{display:grid;gap:6px;padding:18px 0;border-bottom:1.5px solid var(--line)}
+.job .y{color:var(--soft);font-weight:500;font-size:15px}
+.job h3{font-size:19px}
+.job .o{color:var(--brand);font-weight:600;font-size:15px}
+.job p{color:var(--soft);font-size:15.5px}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.certs span{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:14.5px}
+@media(max-width:760px){.about .cols{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about" aria-labelledby="about-h">
+  <div class="in">
+    <h2 id="about-h">About</h2>
+    <div class="cols">
+      <div class="bio">
+        <p>I came to automation from the work itself. Years of estimating heavy civil, industrial, elevator, and manufacturing projects taught me where time actually goes: reading long specifications, re-keying data between systems, and asking colleagues to remember things a database should know.</p>
+        <p>Now I build the systems that take that work off people's plates, and I treat adoption as part of the job. A tool only counts once the team trusts it and uses it every day.</p>
+      </div>
+      <div>
+        <div class="certs" aria-label="Certifications and education" style="margin-top:0">
+          <span>Google Data Analytics</span><span>Salesforce Tableau Data Analyst</span><span>Tableau Desktop Foundations</span><span>Salesforce Platform Foundations</span><span>OSHA 10 and 30</span><span>IUEC 1 and 5</span><span>B.S. Business Administration, Sacramento State</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.projects{border-top:1.5px solid var(--line)}
+.projects h2{font-size:clamp(28px,3.4vw,38px)}
+.projects .sub{color:var(--soft);max-width:62ch;margin-top:10px}
+.proj{background:var(--panel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:90px}
+.proj .pic{aspect-ratio:16/9;background:var(--c);display:grid;place-items:center;overflow:hidden}
+.proj .pic img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);display:block}
+.proj .pic svg{width:58%;height:auto}
+.proj .tx{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.proj h3{font-size:19px}
+.proj p{color:var(--soft);font-size:14.5px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--ink)}
+</style>
+<section class="band projects" id="projects" aria-labelledby="proj-h">
+  <div class="in">
+    <h2 id="proj-h">Side projects</h2>
+    <p class="sub">What I build outside work: Android apps, browser games, a 3D model of my childhood home and a small business.</p>
+    <div class="grid sm" id="projs"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--yel);color:#15171a}
+.contact .in{display:grid;gap:18px}
+.contact h2{font:400 clamp(48px,9vw,120px)/.9 Anton,Impact,sans-serif;color:#15171a;letter-spacing:.005em}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact .addr{font:600 clamp(18px,2vw,22px) Inter,sans-serif;padding:8px 14px;background:#fff;border-radius:10px;user-select:all}
+.contact .btn{background:#15171a;color:#fff}
+.contact .btn.ghost{background:transparent;color:#15171a;border-color:#15171a}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ct-h">
+  <div class="in">
+    <h2 id="ct-h">Let's build something your team will use.</h2>
+    <div class="row">
+      <span class="addr" id="email">christianfreed@gmail.com</span>
+      <button class="btn" type="button" id="copy">Copy email</button>
+      <a class="btn ghost" href="mailto:christianfreed@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/christian-freed-509b1b256/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer><div class="in"><span>© 2026 Christian Freed</span><span>Results and figures come from real use of these tools.</span></div></footer>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,17,20,.55)}
+.dlg{padding:clamp(22px,4vw,36px);display:grid;gap:16px}
+.dlg .top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dlg .tm{color:var(--soft);font-weight:500}
+.dlg h3{font-size:clamp(26px,3.4vw,34px)}
+.dlg .x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.dlg h4{margin:4px 0 0;font:700 16px "Inter Tight",sans-serif}
+.dlg ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.dlg .res{background:var(--panel);border-radius:14px;padding:16px 18px}
+.dlg .res ul{gap:8px}
+</style>
+<dialog id="dlg" aria-labelledby="d-h"><div class="dlg" id="dbody"></div></dialog>
+
+<script>
+{
+const T=[
+ {id:'quote',k:'var(--blu)',team:'Sales',num:'4x',title:'AI request-to-quote automation',r:'16 requests processed a day, up from 4, and 32% more accurate than manual work.',
+  prob:'Quote requests arrive with specifications of 90 to 200 pages, formatted differently by every consultant. The few dozen values that matter were found by hand, then re-keyed into the CPQ system.',
+  built:['An Apps Script intake that files each emailed request into a numbered job folder, first in, first out.','Python triage that scores every page of a long PDF and passes only the relevant ones on.','An extraction agent that fills the request form and records the source of every value, flagging anything the documents can’t settle.','A browser agent that builds the configurations in the CPQ system and generates the quote, on a schedule.'],
+  res:['16 requests a day, up from a 4-a-day average and a peak of 6, with no added staff: about $140K–$252K a year in hiring avoided.','Cost per request down 75%, from about $84 to $21 in staff time.','32% more accurate than a seasoned estimator working by hand, across a 100-job comparison.']},
+ {id:'qa',k:'var(--cor)',team:'Sales engineering',num:'57%',title:'Order QA app with OCR and handwriting AI',r:'Faster order checks, with 1,929 rules run on every order.',
+  prob:'Every order has a customer data form with hundreds of fields and a matching CPQ configuration. Sales engineers compared the two by hand, and errors were caught late, by engineering.',
+  built:['A desktop app that reads the PDF form and the CPQ export into one database, validates and compares them, and shows color-coded results.','Targeted OCR for scanned forms and a trained handwriting model for hand-filled ones.','1,929 comparison rules kept in spreadsheets the business can edit, not in code.','Rolled out through a pilot group, hands-on training and a written user guide.'],
+  res:['Order checks 57% faster, from about 75 minutes to 32.','About 49 hours a week freed across three sales engineers, worth about $145K a year.','Errors caught before an order reaches engineering.']},
+ {id:'power',k:'var(--amb)',team:'Engineering and sales support',num:'<1 min',title:'On-demand power and heat-loss reports',r:'Reports that took a senior executive about 2 hours now arrive in under a minute.',
+  prob:'Many controller jobs need a power and heat-loss report. A senior executive built each one by hand, about 15 a week at about 2 hours each.',
+  built:['A scheduled task that picks up each request by job number and pulls the current data form from the document system.','A skill that runs the values through the Excel calculator, picks one of five report layouts and emails the finished report back.','A check that stops the run if the calculator’s formulas change, instead of producing wrong numbers.'],
+  res:['About 2 hours to under 1 minute per report.','30 hours of executive time freed every week, worth about $600K a year.']},
+ {id:'forms',k:'var(--vio)',team:'Customers and contractors',num:'0',title:'Interactive quote request forms',r:'Rebuilt both customer forms with zero changes needed downstream.',
+  prob:'Years of patching had left the fillable forms customers use to request quotes long and fragile, with buttons that broke in common PDF viewers.',
+  built:['Compact interactive rebuilds of both forms, with a Send Quote Request button.','Buttons and resets that render the same in every common PDF viewer.','Every original field name kept, with a full change log for management to approve.'],
+  res:['Cleaner forms that work in any common PDF viewer, and nothing downstream had to change.']},
+ {id:'anon',k:'var(--ink)',team:'Data security',num:'0 leaks',title:'Data anonymizer for AI document processing',r:'155 replacements on a 50-page specification and nothing leaked.',
+  prob:'Request packages are full of customer data. Blacking it out breaks the document for the AI step, and a black box over PDF text leaves the text in the file.',
+  built:['Detectors for names, addresses, job numbers, signatures and file metadata, with each value given one consistent stand-in everywhere.','True PDF redaction that deletes the original characters.','An independent leak check that passes, holds or fails each package before any AI step can see it.'],
+  res:['155 replacements and zero leaks on a real 50-page specification, with the technical content left word for word.','37 automated tests.']},
+ {id:'jhs',k:'var(--brand)',team:'Engineering and sales',num:'1,830',title:'Job History Search',r:'Elevator cars searchable in seconds, refreshed every night.',
+  prob:'When sales needed a past job with a particular set of features, someone walked to engineering and asked whether anyone remembered one. The answer depended on memory or paper files.',
+  built:['A nightly importer that decodes every job’s CPQ export into jobs, configurations and cars.','A desktop app with an engineering grid, a plain-language search builder with trend charts, and a parts search.','Built with an engineer who uses it every day, for locked-down PCs with nothing for IT to install.'],
+  res:['1,110 jobs and 1,830 elevator cars searchable in one place, with about 190 data points each.','About 345,000 values kept current every night with no manual data entry.']},
+ {id:'track',k:'var(--brand)',team:'Estimating · Advanced Excel',num:'2,300+',img:'img/tracker.jpg',alt:'The Output Tracker dashboard, shown with sample data',title:'Estimating output tracker',r:'Formulas across six linked sheets that turn one row per estimate into a live dashboard.',
+  prob:'Estimating work comes in very different sizes: quick standard quotes, complex modernizations, power reports and revisions. A plain count of items says little about how much work a day really held.',
+  built:['Six linked sheets: an estimate log, a daily log, an RFQ log, rollups, settings and a one-page dashboard.','Structured Excel tables with dropdown validation, so every entry is one clean row and every formula reads table columns by name.','A weighted-output score: each type of work carries a weight set on the Settings sheet, so a complex job counts for more than a simple quote.','A month and week picker that drives every figure on the dashboard, with rollups by day, week, month, rep and controller type built from SUMIFS, COUNTIFS, MAXIFS, EDATE and EOMONTH.','Dual-axis combo charts of dollars and counts per week and per month, fed by chronological chart-data ranges.'],
+  res:['About 2,380 formulas and nothing to calculate by hand: log a row and the whole dashboard updates.','The image here uses sample data, not real jobs, people or prices.']},
+ {id:'solar',k:'var(--vio)',team:'Preconstruction',num:'AI sub bid',title:'Commercial solar electrical bid',r:'A stand-in electrical subcontractor bid, priced from the same request for proposal a real subcontractor received.',
+  prob:'A solar developer wanted to know whether AI could produce a credible stand-in electrical subcontractor bid, so it could estimate jobs without asking subcontractors to bid work they might never win.',
+  built:['A full takeoff from the electrical drawing set, with labor priced at the project’s prevailing wage rates.','Material and equipment prices looked up live and cited, never taken from memory.','The developer’s own bid form filled in, plus an estimate model with takeoff, labor, price-source and method tabs.','An independent review of the finished bid and a written account of how it was built and where it could be wrong.'],
+  res:['A finished bid on the developer’s own form, priced from the same documents as a real subcontractor’s bid so the two could be compared side by side.','Built as a process that can be repeated on the next job.']}
+];
+const P=[
+ {id:'house',c:'#d9c7a8',img:'img/house.jpg',alt:'Inside a 3D model of a Spanish-style house',title:'Blueprint-to-3D-print house model',tx:'Turned a dozen scanned permit drawings of my childhood home into a full 3D model you can walk or fly through, plus 38 print-ready parts at O scale that slot together. Changing one value rescales the whole house.',ch:['Python','CadQuery','trimesh','3D walkthrough']},
+ {id:'gun',c:'#2a1638',img:'img/gun.jpg',alt:'Pixel-art title screen of Son of a Gun',title:'Son of a Gun',tx:'A pixel-art run-and-gun browser game in four stages with bosses, voice acting and power-ups. The engine, sprites, chiptune music and touch, keyboard and gamepad controls are all built from scratch.',ch:['JavaScript','Canvas','Web Audio','ElevenLabs']},
+ {id:'currency',c:'#2a54d6',img:'img/currency.jpg',alt:'Three screens of the Currency app: a rate history chart, the converter and the prices tab',svg:'<svg viewBox="20 0 80 80" style="width:auto;height:92%"><rect x="38" y="2" width="44" height="76" rx="7" fill="#15171a"/><rect x="41" y="8" width="38" height="64" rx="3" fill="#fff"/><g font-family="Inter,sans-serif" font-size="5.2" font-weight="700" fill="#15171a"><text x="44" y="17">USD</text><text x="76" y="17" text-anchor="end">100.00</text><text x="44" y="29">EUR</text><text x="76" y="29" text-anchor="end">85.40</text><text x="44" y="41">JPY</text><text x="76" y="41" text-anchor="end">15,610</text><text x="44" y="53">MXN</text><text x="76" y="53" text-anchor="end">1,712</text></g><path d="M44 20.5h32M44 32.5h32M44 44.5h32M44 56.5h32" stroke="#d5ddd7" stroke-width=".8"/><path d="M45 68l7-5 6 3 8-7 9 4" stroke="#2a54d6" stroke-width="1.6" fill="none"/></svg>',title:'Currency',tx:'An ad-free currency converter for Android that I use on my own phone. USD stays pinned on top with eight swappable currencies that update as you type, an exchange-fee setting shows what an ATM or card really gives you, and every rate has a history graph from one month to ten years. A prices tab tracks gold, silver, oil, gas and US grocery prices. It works offline from the last saved rates.',ch:['Kotlin','Jetpack Compose','GitHub Actions','Android']},
+ {id:'grocery',c:'#ff6f59',img:'img/grocery.jpg',alt:'Three screens of Sac Grocery Prices: weekly deals, staple prices and a price history chart',svg:'<svg viewBox="20 0 80 80" style="width:auto;height:92%"><rect x="38" y="2" width="44" height="76" rx="7" fill="#15171a"/><rect x="41" y="8" width="38" height="64" rx="3" fill="#fff"/><g font-family="Inter,sans-serif" font-size="4.6" font-weight="700" fill="#15171a"><text x="44" y="16">Eggs, dozen</text><text x="44" y="38">Milk, gallon</text><text x="44" y="60">Chicken, lb</text></g><g fill="#2a54d6"><rect x="44" y="19" width="22" height="3.4" rx="1.7"/><rect x="44" y="24" width="30" height="3.4" rx="1.7" fill="#d9dce1"/><rect x="44" y="41" width="18" height="3.4" rx="1.7"/><rect x="44" y="46" width="27" height="3.4" rx="1.7" fill="#d9dce1"/><rect x="44" y="63" width="14" height="3.4" rx="1.7"/><rect x="44" y="68" width="24" height="3.4" rx="1.7" fill="#d9dce1"/></g></svg>',title:'Sac Grocery Prices',tx:'An Android app that compares 41 grocery staples across 12 Sacramento stores. A job on GitHub reads every store’s weekly ad each morning, matches items to the staples list, converts each to a common unit price and publishes the data the app downloads. It keeps price history and works offline, with no account or server.',ch:['Kotlin','Python','GitHub Actions','Android']},
+ {id:'rubber',c:'#e9d7a8',img:'img/rubber.jpg',alt:'Title screen of the game Rubber Necker',svg:'<svg viewBox="0 0 120 80"><rect x="6" y="14" width="108" height="56" rx="10" fill="#fff"/><circle cx="34" cy="42" r="12" fill="#1d1d1b"/><path d="M30 42h8M34 38v8" stroke="#fff" stroke-width="3"/><circle cx="82" cy="38" r="6" fill="#ffc928"/><circle cx="96" cy="48" r="6" fill="#2f6fe0"/><path d="M52 6l8 8 8-8" stroke="#fff" stroke-width="4" fill="none"/></svg>',title:'Rubber Necker',tx:'A comedy browser game: swing, dodge road signs and fill the rage meter on a coastal drive, plus a shelf of 14 quick mini-games built from real family stories.',ch:['JavaScript','Canvas','Game design']},
+ {id:'keepsake',c:'#fde8ef',img:'img/keepsake.jpg',alt:'Three Coloring Keepsake book covers around the logo',title:'Coloring Keepsake',tx:'A custom coloring book business. I built the website with deposits and ordering, the logo animation, an automated flip-through sample for each book, and print pricing pulled straight from the printer’s system.',ch:['Web','Stripe','Gemini','Print on demand']},
+ {id:'convert',c:'var(--yel)',img:'img/convert.jpg',alt:'A colored pencil drawing beside the line art the converter made from it',svg:'<svg viewBox="0 0 120 80"><rect x="6" y="10" width="44" height="60" rx="6" fill="#15171a"/><circle cx="28" cy="34" r="10" fill="#ffc928"/><path d="M12 62l14-16 10 10 10-8v14z" fill="#2a54d6"/><path d="M56 40h12m-6-6l6 6-6 6" stroke="#15171a" stroke-width="4" fill="none"/><rect x="74" y="10" width="40" height="60" rx="6" fill="#fff" stroke="#15171a" stroke-width="3"/><circle cx="94" cy="34" r="10" fill="none" stroke="#15171a" stroke-width="2.5"/><path d="M80 62l14-16 10 10 6-5" stroke="#15171a" stroke-width="2.5" fill="none"/></svg>',title:'Photo-to-coloring-page converter',tx:'A Windows app written in Rust that turns a photo into coloring-book line art on an ordinary PC, using a small line-art model plus classic image cleanup. No cloud service or install needed.',ch:['Rust','ONNX','Image processing']},
+ {id:'loafies',c:'#f6ecd9',img:'img/loafies.jpg',alt:'Sophie’s Loafies Baking Co. badge logo',title:'Sophie’s Loafies Baking Co. logo',tx:'An engraved-style badge logo for a friend’s loaf bakery, built around her habit of tucking sticks of butter into her waistband to soften them.',ch:['Brand design','Illustration']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('tools').innerHTML=T.map(t=>`<button class="tool" type="button" id="w-${t.id}" data-id="${t.id}" style="--k:${t.k}">${t.img?`<img class="shot" src="${t.img}" alt="${esc(t.alt)}">`:''}<span class="tm">${esc(t.team)}</span><span class="num">${esc(t.num)}</span><h3>${esc(t.title)}</h3><span class="r">${esc(t.r)}</span><span class="go">Read the case →</span></button>`).join('');
+document.getElementById('projs').innerHTML=P.map(p=>`<article class="proj" id="p-${p.id}" style="--c:${p.c};--op:${p.op||'50% 50%'}"><div class="pic">${p.img?`<img src="${p.img}" alt="${esc(p.alt)}">`:p.svg}</div><div class="tx"><h3>${esc(p.title)}</h3><p>${esc(p.tx)}</p><div class="chips">${p.ch.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div></article>`).join('');
+const dlg=document.getElementById('dlg'),body=document.getElementById('dbody');
+const open=id=>{const t=T.find(x=>x.id===id);if(!t)return;
+ body.innerHTML=`<div class="top"><div><p class="tm">${esc(t.team)}</p><h3 id="d-h">${esc(t.title)}</h3></div><button class="x" type="button" aria-label="Close">×</button></div>${t.img?`<img src="${t.img}" alt="${esc(t.alt)}" style="width:100%;border-radius:12px;border:1px solid var(--line)">`:''}<div><h4>The problem</h4><p>${esc(t.prob)}</p></div><div><h4>What I built</h4><ul>${t.built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div><div class="res"><h4>Result</h4><ul>${t.res.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`;
+ body.querySelector('.x').addEventListener('click',()=>dlg.close());
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(b)open(b.dataset.id)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('.card[href^="#w-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.getAttribute('href').slice(3))}));
+const btn=document.getElementById('copy');
+btn.addEventListener('click',()=>{const t=document.getElementById('email').textContent.trim();
+ const done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent='Copy email',2000)};
+ try{navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>done('Select it above'))}catch(e){done('Select it above')}});
+}
+</script>
+</body>
+</html>

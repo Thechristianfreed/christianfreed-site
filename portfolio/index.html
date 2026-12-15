@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christian Freed Automation Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column styled like a spec sheet: header, results strip, case index, pipeline track, five case files, skills map, principles. */
+:root{
+  --paper:#F5F6F3;
+  --sheet:#FFFFFF;
+  --ink:#1A2023;
+  --ink-soft:#4B565B;
+  --rule:#D5DAD6;
+  --signal:#0E6B63;
+  --signal-wash:#E2EFEC;
+  --flag:#9A5B0B;
+  --flag-wash:#F6EAD6;
+  --f-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121617; --sheet:#1A2022; --ink:#E6EBE8; --ink-soft:#A3AFAB; --rule:#2E383A;
+    --signal:#5CC2B5; --signal-wash:#16302D; --flag:#E2A852; --flag-wash:#33270F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121617; --sheet:#1A2022; --ink:#E6EBE8; --ink-soft:#A3AFAB; --rule:#2E383A;
+  --signal:#5CC2B5; --signal-wash:#16302D; --flag:#E2A852; --flag-wash:#33270F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px); scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+body{
+  margin:0;
+  background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:16px; line-height:1.6;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:880px; margin:0 auto; padding-block:48px 64px; display:flex; flex-direction:column; gap:56px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-0.01em}
+p{margin:0}
+a{color:var(--signal)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* Header */
+header{display:flex; flex-direction:column; gap:18px; border-bottom:2px solid var(--ink); padding-bottom:28px}
+header h1{font-size:clamp(34px, 6vw, 52px); line-height:1.05; font-weight:700}
+header .role{font-family:var(--f-display); font-size:clamp(20px,3vw,26px); font-weight:500; color:var(--signal)}
+header .pitch{font-family:var(--f-display); font-size:clamp(19px,2.6vw,23px); font-weight:500; line-height:1.35; max-width:46ch}
+header .lede{max-width:64ch; color:var(--ink-soft); font-size:16.5px}
+.contact{display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-family:var(--f-mono); font-size:14px}
+.contact .addr{user-select:all; padding:4px 8px; border:1px solid var(--rule); border-radius:4px; background:var(--sheet)}
+.contact button{font:inherit; font-size:13px; color:var(--signal); background:transparent; border:1px solid var(--signal); border-radius:4px; padding:4px 10px; cursor:pointer}
+.contact button:hover{background:var(--signal-wash)}
+.contact button:focus-visible, .index a:focus-visible{outline:2px solid var(--signal); outline-offset:2px}
+
+/* Results */
+.results{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.stat{background:var(--sheet); padding:22px 18px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.stat .num{font-family:var(--f-display); font-size:clamp(28px,4.4vw,38px); font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
+.stat .what{font-size:15px}
+.stat .team{font-family:var(--f-mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--signal); margin-bottom:6px}
+.stat .ctx{font-size:13px; color:var(--ink-soft)}
+.results-note{font-size:14px; color:var(--ink-soft); margin-top:12px; max-width:70ch}
+
+/* Section heads */
+.sec-head{display:flex; flex-direction:column; gap:8px; margin-bottom:22px}
+.sec-head h2{font-size:clamp(24px,3.6vw,30px); font-weight:600}
+.sec-head p{color:var(--ink-soft); max-width:64ch}
+
+/* Case index */
+.index{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:4px 16px; align-items:baseline; padding:14px 6px; text-decoration:none; color:inherit}
+.index a:hover{background:var(--sheet)}
+.index .n{font-family:var(--f-mono); font-size:13px; color:var(--ink-soft)}
+.index .t{font-family:var(--f-display); font-weight:600; font-size:17px; line-height:1.3}
+.index .d{grid-column:2; font-size:14px; color:var(--ink-soft); line-height:1.45}
+.status{font-family:var(--f-mono); font-size:11.5px; letter-spacing:.04em; padding:2px 8px; border-radius:3px; white-space:nowrap; align-self:center}
+.status.live{background:var(--signal-wash); color:var(--signal)}
+.status.demo{background:var(--flag-wash); color:var(--flag)}
+.index .status{grid-column:3; grid-row:1}
+
+/* Pipeline track */
+.track{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0; counter-reset:step}
+.track.five{grid-template-columns:repeat(5, minmax(0,1fr))}
+.track li{position:relative; padding:14px 12px 14px 0; border-top:3px solid var(--signal); min-width:0; counter-increment:step}
+.track li.review{border-top-color:var(--flag)}
+.track li::before{content:counter(step, decimal-leading-zero); display:block; font-family:var(--f-mono); font-size:12px; color:var(--ink-soft); margin-bottom:4px}
+.track b{display:block; font-family:var(--f-display); font-weight:600; font-size:16px; line-height:1.25}
+.track span{display:block; font-size:13px; color:var(--ink-soft); margin-top:4px; line-height:1.4}
+.track li.review b{color:var(--flag)}
+
+/* Case files */
+.case{background:var(--sheet); border:1px solid var(--rule); border-radius:6px; padding:28px clamp(18px,4vw,36px); display:flex; flex-direction:column; gap:22px; scroll-margin-top:16px}
+.case + .case{margin-top:24px}
+.case-top{display:flex; flex-direction:column; gap:6px}
+.case-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.case-top h3{font-size:clamp(21px,3vw,25px); font-weight:600}
+.case-top .sum{color:var(--ink-soft); max-width:66ch}
+.grid2{display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px 24px; align-items:start}
+.grid2 dt{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); padding-top:4px}
+.grid2 dd{margin:0; min-width:0}
+.grid2 ul{margin:0; padding-left:1.1em; display:flex; flex-direction:column; gap:6px}
+.grid2 dd.review-row{background:var(--flag-wash); border-left:3px solid var(--flag); padding:10px 14px; border-radius:0 4px 4px 0}
+.grid2 dd.result-row{border-left:3px solid var(--signal); padding:2px 0 2px 14px; font-weight:500}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--f-mono); font-size:12.5px; padding:3px 8px; border:1px solid var(--rule); border-radius:3px; background:var(--paper); white-space:nowrap}
+.mini-head{font-family:var(--f-display); font-weight:600; font-size:17px; margin-bottom:10px}
+
+/* Tables inside cases */
+.evidence{overflow-x:auto; border:1px solid var(--rule); border-radius:4px}
+.evidence table{border-collapse:collapse; width:100%; min-width:560px; font-size:14px}
+.evidence caption{caption-side:top; text-align:left; padding:8px 12px; font-family:var(--f-mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); border-bottom:1px solid var(--rule)}
+.evidence th, .evidence td{padding:8px 12px; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top}
+.evidence tr:last-child td{border-bottom:none}
+.evidence th{font-family:var(--f-mono); font-size:12px; font-weight:500; color:var(--ink-soft)}
+.tag{font-family:var(--f-mono); font-size:12px; padding:1px 7px; border-radius:3px; white-space:nowrap}
+.tag.exp{background:var(--signal-wash); color:var(--signal)}
+.tag.inf{background:var(--flag-wash); color:var(--flag)}
+
+/* Status list */
+.statuslist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.statuslist li{display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; align-items:baseline}
+.statuslist .status{justify-self:start}
+
+/* Skills map */
+.skills{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.skill{background:var(--sheet); padding:16px 18px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.skill b{font-family:var(--f-display); font-weight:600; font-size:16px}
+.skill span{font-size:14px; color:var(--ink-soft); line-height:1.45}
+.skill .chips{margin-top:2px}
+.skill.wide{grid-column:1 / -1}
+.skill .chip{font-size:12.5px; color:var(--ink)}
+.skill .where{font-family:var(--f-mono); font-size:12px; color:var(--signal)}
+
+/* Appendix */
+.also{display:grid; grid-template-columns:minmax(0,1fr); gap:24px}
+.also article{border-top:1px solid var(--ink); padding-top:14px; display:flex; flex-direction:column; gap:8px; min-width:0; max-width:66ch}
+.also h3{font-size:19px; font-weight:600}
+.also p{color:var(--ink-soft); font-size:15px}
+.principles{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px}
+.principles li{display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:20px; padding-bottom:14px; border-bottom:1px solid var(--rule)}
+.principles li:last-child{border-bottom:none}
+.principles b{font-family:var(--f-display); font-weight:600}
+.principles span{color:var(--ink-soft)}
+
+footer{border-top:2px solid var(--ink); padding-top:18px; font-size:14px; color:var(--ink-soft); display:flex; flex-direction:column; gap:6px}
+
+@media (max-width:760px){
+  .results{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .track, .track.five{grid-template-columns:1fr; border-left:3px solid var(--signal); padding-left:16px}
+  .track li{border-top:none; padding:0 0 16px 0}
+  .track li.review{border-left:3px solid var(--flag); margin-left:-19px; padding-left:16px}
+  .grid2{grid-template-columns:1fr; gap:6px}
+  .grid2 dd{margin-bottom:10px}
+  .principles li{grid-template-columns:1fr; gap:4px}
+  .skills{grid-template-columns:1fr}
+  .index a{grid-template-columns:34px minmax(0,1fr)}
+  .index .status{grid-column:2; grid-row:auto; justify-self:start; margin-top:4px}
+}
+@media (max-width:420px){
+  .results{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .contact button, .index a{transition:background .15s ease}
+}
+
+/* Department tags, index keys, adoption */
+.dept{font-family:var(--f-mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border:1px solid var(--ink); border-radius:3px; white-space:nowrap}
+.index .n{grid-column:1; grid-row:1}
+.index .k{grid-column:2; grid-row:1; font-family:var(--f-mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--signal); line-height:1.4}
+.index .t{grid-column:2}
+ol.adopt{list-style:none; margin:0; padding:0; counter-reset:adopt}
+ol.adopt .skill{counter-increment:adopt}
+ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; font-family:var(--f-mono); font-size:12px; font-weight:400; color:var(--signal); white-space:pre}
+.grid2 dd.adopt-row{background:var(--signal-wash); border-left:3px solid var(--signal); padding:10px 14px; border-radius:0 4px 4px 0}
+.grid2 dd.adopt-row ul{gap:6px}
+@media (max-width:760px){
+  .index .k{grid-column:2}
+}
+
+/* Throughput bars */
+.bars{margin:0; display:flex; flex-direction:column; gap:10px}
+.bars .mini-head{margin-bottom:4px}
+.bar-row{display:grid; grid-template-columns:minmax(0,210px) minmax(0,1fr); gap:14px; align-items:center}
+.bar-label{font-size:14px; color:var(--ink-soft)}
+.bar-track{display:flex; align-items:center; gap:10px; min-width:0}
+.bar{display:block; height:22px; border-radius:0 3px 3px 0; min-width:4px}
+.bar.before{background:var(--ink-soft); opacity:.45}
+.bar.after{background:var(--signal)}
+.bar-val{font-family:var(--f-display); font-weight:600; font-size:17px; font-variant-numeric:tabular-nums}
+.bar-val.strong{color:var(--signal); font-size:20px}
+.bar-track .bar{flex:0 0 auto; max-width:calc(100% - 40px)}
+.bar-note{font-size:13px; color:var(--ink-soft); max-width:70ch}
+@media (max-width:760px){ .bar-row{grid-template-columns:1fr; gap:4px} }
+
+/* Five stats: three on top, two below */
+.results{grid-template-columns:repeat(6, minmax(0,1fr))}
+.results .stat{grid-column:span 2}
+.results .stat:nth-child(n+4){grid-column:span 3}
+@media (max-width:760px){
+  .results{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .results .stat, .results .stat:nth-child(n+4){grid-column:span 1}
+  .results .stat:last-child{grid-column:1 / -1}
+}
+@media (max-width:420px){
+  .results{grid-template-columns:1fr}
+}
+
+/* Headline total */
+.total{display:flex; flex-direction:column; gap:4px; background:var(--signal-wash); border:1px solid var(--rule); border-bottom:none; padding:22px 20px}
+.total-num{font-family:var(--f-display); font-weight:700; font-size:clamp(34px,5.4vw,46px); line-height:1.05; color:var(--signal); font-variant-numeric:tabular-nums}
+.total-what{font-size:16px; font-weight:500}
+.total-note{font-size:13px; color:var(--ink-soft); max-width:72ch}
+
+/* Print / PDF */
+@page{size:Letter; margin:0.5in}
+@media print{
+  :root{--paper:#FFFFFF; --sheet:#FFFFFF; --ink:#1A2023; --ink-soft:#4B565B; --rule:#D5DAD6; --signal:#0E6B63; --signal-wash:#E2EFEC; --flag:#9A5B0B; --flag-wash:#F6EAD6; color-scheme:light}
+  html,body{background:#fff !important}
+  body{padding:0; font-size:12.5px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .wrap{max-width:none; padding:0; gap:28px}
+  .contact button{display:none}
+  .case{padding:18px 20px; gap:14px; border-radius:0}
+  .case + .case{margin-top:0; break-before:page}
+  #c1{break-before:page}
+  .stat, .skill, .track li, .evidence tr, .bar-row, .statuslist li, .grid2 dt, .index li{break-inside:avoid}
+  .bars, .total, .sec-head, .case-top{break-inside:avoid}
+  h2, h3, .sec-head, .case-top, .label, .mini-head{break-after:avoid; page-break-after:avoid}
+  section > .sec-head + *{break-before:avoid}
+  a{color:inherit; text-decoration:none}
+  .results, .skills{background:none; border:none; gap:6px}
+  .stat, .skill{border:1px solid var(--rule)}
+  .total{border-bottom:1px solid var(--rule); margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="label">Portfolio · automation and AI implementation</span>
+  <h1>Christian Freed</h1>
+  <div class="role">Automation Engineer / Implementation Specialist</div>
+  <p class="pitch">I build automation and AI tools for the teams around me, and I get those teams to actually use them.</p>
+  <p class="lede">At an elevator equipment manufacturer, I have built and rolled out tools for four departments and for the outside customers who send requests in. Each solves a different kind of problem: order quality control, AI document extraction and system data entry, on-demand reporting, customer data intake, data privacy, and searchable job history. I start with the people who will use the tool, pilot it, train them, and fit it into how they already work, so adoption never depends on anyone changing their habits. Customer, job, pricing and account details have been removed.</p>
+  <div class="contact">
+    <span class="addr" id="email">christianfreed@gmail.com</span>
+    <button type="button" id="copy-email">Copy email</button>
+  </div>
+</header>
+
+<section aria-labelledby="results-h">
+  <div class="sec-head">
+    <span class="label" id="results-h">Impact across teams</span>
+  </div>
+  <div class="total">
+    <span class="total-num">$880K–$990K</span>
+    <span class="total-what">a year in time freed and hiring avoided, across three tools in production</span>
+    <span class="total-note">From the request-to-quote automation, the order QA app and the report automation.</span>
+  </div>
+  <div class="results">
+    <div class="stat"><span class="team">Company-wide</span><span class="num">4</span><span class="what">departments using my tools</span><span class="ctx">Plus outside customers, with nothing for IT to install or host</span></div>
+    <div class="stat"><span class="team">Sales</span><span class="num">4×</span><span class="what">more requests processed a day</span><span class="ctx">16 a day, up from 4, with no added staff, avoiding $140K–$252K a year in hiring</span></div>
+    <div class="stat"><span class="team">Sales engineering</span><span class="num">57%</span><span class="what">faster order checks</span><span class="ctx">49 hours a week freed across the team, worth about $145K a year</span></div>
+    <div class="stat"><span class="team">Sales</span><span class="num">32%</span><span class="what">more accurate than manual work</span><span class="ctx">100 automated jobs vs. 100 done by hand by a seasoned expert</span></div>
+    <div class="stat"><span class="team">Engineering + sales support</span><span class="num">2 hrs → &lt;1 min</span><span class="what">per power report</span><span class="ctx">30 hours of executive time freed a week, worth about $600K a year</span></div>
+  </div>
+</section>
+
+<nav aria-labelledby="index-h">
+  <div class="sec-head">
+    <span class="label">Who uses what</span>
+    <h2 id="index-h">Six tools, six kinds of problem</h2>
+    <p>Each case study names the team it serves, the problem it solves, and how that team was brought on board.</p>
+  </div>
+  <ol class="index">
+    <li><a href="#c1"><span class="n">01</span><span class="k">Sales · AI extraction and system integration</span><span class="status live">In production</span><span class="t">AI request-to-quote automation</span><span class="d">AI agents read long technical specs and enter the results into the CPQ system. 4× the daily throughput and 32% more accurate than manual work.</span></a></li>
+    <li><a href="#c2"><span class="n">02</span><span class="k">Sales engineering · Quality control</span><span class="status live">In production</span><span class="t">Order QA app with OCR and handwriting AI</span><span class="d">Checks every order against the CPQ configuration with 1,929 rules, 57% faster than by hand. Rolled out through a pilot, training and a user guide.</span></a></li>
+    <li><a href="#c3"><span class="n">03</span><span class="k">Engineering + sales support · Reporting</span><span class="status live">In production</span><span class="t">On-demand report automation</span><span class="d">Power and heat-loss reports that took a senior executive about 2 hours each now arrive in under a minute, freeing about $600K a year of executive time.</span></a></li>
+    <li><a href="#c4"><span class="n">04</span><span class="k">Customers and contractors · Data intake</span><span class="status live">Delivered</span><span class="t">Interactive quote request forms</span><span class="d">Rebuilt the forms customers fill out, at management's direction, without breaking any process downstream.</span></a></li>
+    <li><a href="#c5"><span class="n">05</span><span class="k">Data security · Privacy</span><span class="status live">Built and tested</span><span class="t">Data anonymizer for AI document processing</span><span class="d">Swaps customer data for consistent stand-ins before AI sees a document, then proves nothing leaked.</span></a></li>
+    <li><a href="#c6"><span class="n">06</span><span class="k">Engineering + sales · Data integration and search</span><span class="status live">In daily use</span><span class="t">Job History Search</span><span class="d">Finding a past job with a given set of features used to depend on an engineer's memory. Now anyone searches 1,830 elevator cars in seconds, refreshed every night.</span></a></li>
+  </ol>
+</nav>
+
+<section aria-labelledby="adopt-h">
+  <div class="sec-head">
+    <span class="label">Implementation</span>
+    <h2 id="adopt-h">How I get a team on board</h2>
+    <p>A tool only saves time once people trust it and use it. This is the rollout pattern behind every case study below.</p>
+  </div>
+  <ol class="skills adopt">
+    <li class="skill"><b>Start with the people who will use it</b><span>I gathered the sales engineers' requirements and defined what "correct" means for each product line before writing a single rule.</span><span class="where">Case 2</span></li>
+    <li class="skill"><b>Fit into how people already work</b><span>Sales reps keep emailing requests as usual, and report requesters send a job number and get a report back. The rebuilt customer forms kept every original field name, so nothing downstream had to change.</span><span class="where">Cases 1 · 3 · 4</span></li>
+    <li class="skill"><b>Pilot, then train</b><span>The QA app ran with a pilot group before the whole team got it, then rolled out with hands-on training and a written user guide.</span><span class="where">Case 2</span></li>
+    <li class="skill"><b>Remove every barrier to install</b><span>A standalone .exe, an offline single-file dashboard, fillable PDFs and email. Nothing needs IT to install or host.</span><span class="where">Cases 2 · 3 · 4</span></li>
+    <li class="skill"><b>Earn trust with evidence</b><span>The tools work as a second check, show the source behind every value, and send people only what was flagged, so users can verify instead of taking the tool's word.</span><span class="where">Cases 1 · 2 · 5</span></li>
+    <li class="skill"><b>Keep listening after launch</b><span>An Improvement Log from users feeds each release, management got a full change log for the forms, and new versions run beside the live one until they're proven.</span><span class="where">Cases 1 · 2 · 4</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="cost-h">
+  <div class="sec-head">
+    <span class="label">Cost engineering</span>
+    <h2 id="cost-h">How I keep AI spend predictable</h2>
+    <p>Agents that click through software can burn through a usage budget fast. I treat token spend as a design constraint and tune every pipeline for it.</p>
+  </div>
+  <ol class="skills adopt">
+    <li class="skill"><b>Right model for each step</b><span>Opus handles judgment-heavy extraction, Sonnet handles repetitive CPQ entry, and Haiku handles narrow monitoring tasks. Moving the CPQ step from Opus to Sonnet cut that step's estimated AI usage roughly in half.</span><span class="where">Case 1</span></li>
+    <li class="skill"><b>Batch instead of click</b><span>One page-script call fills and verifies an entire configurator step instead of clicking field by field. Only fields that changed or are required get confirmed.</span><span class="where">Case 1</span></li>
+    <li class="skill"><b>Send text, not images</b><span>Python triage cuts 90 to 200 page specs down to the relevant pages as text before any model reads them. Heavy OCR runs only on the fields that are actually ambiguous.</span><span class="where">Cases 1 · 3</span></li>
+    <li class="skill"><b>Load only what a run needs</b><span>Lean copies of each skill split their reference material, so a run loads only the sections for its job type. One shared house-rules file removes the conflicting instructions that cause re-runs.</span><span class="where">Case 1</span></li>
+    <li class="skill"><b>Plain code where no judgment is needed</b><span>A Selenium script does CPQ data entry with zero model cost and reproduced a past job's quote total to the cent. Apps Script files and moves job folders for free.</span><span class="where">Case 1</span></li>
+    <li class="skill"><b>Budget every run</b><span>Each job type has a browser-call budget, about 15–25 calls for a simple job. Any run that goes over is traced to its root cause and fixed, so costs stay predictable as the pipeline grows.</span><span class="where">Case 1</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="stack-h">
+  <div class="sec-head">
+    <span class="label">Integration map</span>
+    <h2 id="stack-h">What I connect: 15+ systems</h2>
+    <p>The tools tie AI models and scripts to the systems each department already relies on, from the email inbox and file storage to the CPQ, the manufacturing ERP and the document management system.</p>
+  </div>
+  <div class="skills">
+    <div class="skill"><b>AI and agents</b><span class="chips"><span class="chip">Claude agents</span><span class="chip">Claude Skills</span><span class="chip">Claude Projects</span><span class="chip">Scheduled tasks</span><span class="chip">Claude in Chrome</span><span class="chip">Claude desktop browser</span><span class="chip">Opus / Sonnet model routing</span><span class="chip">Azure Document Intelligence</span></span></div>
+    <div class="skill"><b>Automation and code</b><span class="chips"><span class="chip">Python</span><span class="chip">Google Apps Script</span><span class="chip">Selenium</span><span class="chip">Tesseract OCR</span><span class="chip">tkinter</span><span class="chip">pytest</span><span class="chip">PyInstaller</span><span class="chip">LibreOffice (headless)</span></span></div>
+    <div class="skill"><b>Business systems</b><span class="chips"><span class="chip">Tacton CPQ</span><span class="chip">V9 / V11 ERP</span><span class="chip">Docuware</span><span class="chip">Excel</span><span class="chip">Microsoft Entra ID (SSO)</span></span></div>
+    <div class="skill"><b>Email and file systems</b><span class="chips"><span class="chip">Outlook</span><span class="chip">Gmail</span><span class="chip">Google Drive</span><span class="chip">Google Docs</span><span class="chip">OneDrive</span></span></div>
+    <div class="skill wide"><b>Data and documents</b><span class="chips"><span class="chip">SQLite</span><span class="chip">sql.js</span><span class="chip">SheetJS</span><span class="chip">PyMuPDF</span><span class="chip">pypdf</span><span class="chip">pdfplumber</span><span class="chip">Poppler</span><span class="chip">NumPy</span><span class="chip">ReportLab</span><span class="chip">AcroForm PDFs</span><span class="chip">XML</span><span class="chip">JSON</span><span class="chip">CSV</span><span class="chip">YAML</span></span></div>
+  </div>
+</section>
+
+<section aria-label="Case study details">
+
+  <article class="case" id="c1" aria-labelledby="c1-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 1</span><span class="dept">Sales</span><span class="status live">In production</span></div>
+      <h3 id="c1-h">AI request-to-quote automation</h3>
+      <p class="sum">AI agents that read the technical documents sales reps send in, fill a structured form with a source for every value, and enter the result into the company's CPQ system through the browser.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>Regional sales reps, who send quote requests and get finished quotes back.</dd>
+      <dt>Use case</dt>
+      <dd>AI document extraction plus hands-free data entry into a business system with no API access.</dd>
+      <dt>Problem</dt>
+      <dd>Requests arrive with specifications of 90 to 200 pages, formatted differently by every consultant, and the few dozen values that matter are scattered through them. Each one then had to be re-keyed into a configure-price-quote (CPQ) system by hand. The work also has real judgment calls, and a confident wrong value costs more than a slow right one.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>An Apps Script intake that files each request and its useful attachments into a numbered job folder, first in, first out, and moves folders along by a status marker.</li>
+        <li>A Python triage script that keyword-scores every page of a long PDF and passes only the relevant ones to the AI step.</li>
+        <li>An extraction agent that identifies the product type, fills the matching fillable PDF, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+        <li>A browser agent that finds the right account, creates the opportunity, builds one configuration per car or car group, adds alternates, and generates the quote.</li>
+        <li>Scheduled runs with a structured handoff file between agents, one shared house-rules file every step reads first, and guards against duplicate or repeat jobs.</li>
+        <li>A link to the company's V9 / V11 manufacturing ERP, which tracks each custom order from raw components through assembly. Quote data can flow into it without re-keying, and it can later be pulled back out to compare each estimate against actual labor and material cost.</li>
+      </ul></dd>
+      <dt>Adoption</dt>
+      <dd class="adopt-row"><ul>
+        <li>Nothing changed for the reps: they email requests exactly as before, and the pipeline picks them up from there.</li>
+        <li>Agent output was checked against hand-entered quotes while each step was built, so the automation matched the real process before it took any of it over.</li>
+        <li>New versions run as separate copies beside the live pipeline until they're proven, so the people relying on it never see a broken run.</li>
+      </ul></dd>
+      <dt>Built-in checks</dt>
+      <dd class="review-row">Values the documents can't settle are flagged instead of guessed, and each run's notification lists the open items. Every job leaves a filled form, an evidence table, a result record and a handoff file, so any quote can be traced back to the source document and the rule behind each choice.</dd>
+      <dt>Cost controls</dt>
+      <dd>The extraction agent runs on Opus and the CPQ agent on Sonnet. Each configurator step is filled in one batched script call, and a Selenium script can take over CPQ entry with no model cost at all. See "How I keep AI spend predictable" above.</dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Claude agents</span><span class="chip">Claude Skills</span><span class="chip">Scheduled tasks</span><span class="chip">Claude in Chrome</span><span class="chip">Google Apps Script</span><span class="chip">Google Drive</span><span class="chip">Python</span><span class="chip">pdfplumber</span><span class="chip">Selenium</span><span class="chip">Tacton CPQ</span><span class="chip">V9 / V11 ERP</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row"><ul>
+        <li><strong>4× throughput:</strong> 16 requests processed a day, up from a 4-a-day average and a peak of 6 before the automation. The limit is now how many requests come in, not how fast they can be processed.</li>
+        <li><strong>75% lower cost per request:</strong> from about $84 to $21 in staff time, and the same team now handles 4× the volume without adding the 2–3 extra people it would otherwise take, about $140K–$252K a year in avoided hiring.</li>
+        <li><strong>32% more accurate:</strong> in a 100-job comparison against a seasoned estimator working the old way by hand, the automated workflow was 32% more accurate.</li>
+        <li>Manual data entry between the inbox and the CPQ system is gone. Agents run the whole path on a schedule, and a person reviews only the flagged items.</li>
+      </ul></dd>
+    </dl>
+        <figure class="bars" aria-labelledby="tp-cap">
+      <figcaption id="tp-cap" class="mini-head">Requests processed per day</figcaption>
+      <div class="bar-row"><span class="bar-label">Before automation, average</span><span class="bar-track"><span class="bar before" style="width:calc((100% - 40px) * .25)"></span><span class="bar-val">4</span></span></div>
+      <div class="bar-row"><span class="bar-label">Before automation, best day</span><span class="bar-track"><span class="bar before" style="width:calc((100% - 40px) * .375)"></span><span class="bar-val">6</span></span></div>
+      <div class="bar-row"><span class="bar-label">With the automation</span><span class="bar-track"><span class="bar after" style="width:calc(100% - 40px)"></span><span class="bar-val strong">16</span></span></div>
+      <p class="bar-note">16 a day is every request that currently comes in. The pipeline has no backlog, so its real limit is higher than this chart shows.</p>
+    </figure>
+    <div>
+      <p class="mini-head">How the agents are wired</p>
+      <ol class="track">
+        <li><b>Email intake</b><span>Apps Script watches the inbox</span></li>
+        <li><b>Job queue</b><span>Files filed into numbered Drive folders</span></li>
+        <li><b>Python triage</b><span>Relevant pages cut from long PDFs</span></li>
+        <li><b>Extraction agent</b><span>Form filled, every value sourced</span></li>
+        <li><b>Browser agent</b><span>Builds the configuration in CPQ</span></li>
+        <li class="review"><b>Exception review</b><span>A person checks only what was flagged</span></li>
+      </ol>
+    </div>
+    <div class="evidence">
+      <table>
+        <caption>Evidence table format (illustrative rows)</caption>
+        <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Job type</td><td>Hydraulic</td><td><span class="tag exp">Explicit</span></td><td>Spec section on hydraulic elevator equipment</td></tr>
+          <tr><td>Pump motor HP</td><td>Chart value</td><td><span class="tag inf">Inferred</span></td><td>Not stated; sized from speed and capacity chart</td></tr>
+          <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag inf">Inferred</span></td><td>Spec silent; flagged for review</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="case" id="c2" aria-labelledby="c2-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 2</span><span class="dept">Sales engineering</span><span class="status live">In production</span></div>
+      <h3 id="c2-h">Order QA app with OCR and handwriting AI</h3>
+      <p class="sum">A desktop app that checks every controller order against two sources of truth, the customer's Data Form and the CPQ configuration, and flags mismatches and missing information before the order reaches engineering.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>The sales engineering team, which reviews every order before it goes to engineering.</dd>
+      <dt>Use case</dt>
+      <dd>Quality control and data reconciliation between a PDF form and a CPQ system.</dd>
+      <dt>Problem</dt>
+      <dd>Order errors were being caught late, by engineering. Each order has a customer Data Form (AC traction, DC traction or hydraulic) with hundreds of fields and a matching configuration exported from the CPQ system as XML, and sales engineers compared the two by hand. It was slow, varied from reviewer to reviewer, and was easy to get wrong on long or multi-car jobs.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li><strong>Data Form checker</strong>, the reviewer's desktop app: extracts the PDF and the CPQ XML into one database, validates the form, compares the two, and shows color-coded results with CSV export.</li>
+        <li><strong>OCR fallback</strong> for flattened or scanned forms: crops known field locations, scores checkboxes by ink density, and sends low-confidence fields to a review-by-exception screen.</li>
+        <li><strong>Handwriting path</strong>: an Azure Document Intelligence model trained on labeled versions of all three Data Form templates.</li>
+        <li><strong>CPQ field explorer</strong>: bulk-loads every CPQ export into a database and serves it through an offline, single-file HTML dashboard with search, field grouping and Excel export.</li>
+        <li>A link to the V9 / V11 ERP, so order data the app has already verified can be entered automatically, and checked orders can be pulled out for analytics.</li>
+      </ul></dd>
+      <dt>Key decisions</dt>
+      <dd><ul>
+        <li><strong>Rules live in spreadsheets, not code.</strong> 1,929 comparison rules, plus validation rules and OCR field locations, are CSV files the business can edit without a developer.</li>
+        <li><strong>The comparison follows real order structure:</strong> rules that apply only when a related option is selected, iteration across multiple cars, front and rear door checks, and fallback fields.</li>
+        <li><strong>Targeted OCR over full-page OCR</strong>, which proved far more accurate on these forms.</li>
+      </ul></dd>
+      <dt>Security</dt>
+      <dd>Cloud API credentials stay in local environment variables, never on the shared network drive. Formulas in the business-editable rule files run through a restricted parser, so a rule file can't execute arbitrary code.</dd>
+      <dt>Adoption</dt>
+      <dd class="adopt-row"><ul>
+        <li>Gathered requirements from the sales engineers and mapped their manual review process before building.</li>
+        <li>Piloted with a small group, then trained the team with hands-on demos and a written user guide.</li>
+        <li>Shipped as a standalone .exe launched from a shortcut, so no one needs Python or an install.</li>
+        <li>Positioned as a second check on top of normal review, not a replacement, so reviewers kept control.</li>
+        <li>Safe defaults: action buttons lock whenever the order changes and unlock only after the file check runs, and long tasks run in the background with progress shown.</li>
+        <li>An Improvement Log where sales engineers report bugs and gaps feeds each round of rule and code changes.</li>
+      </ul></dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">tkinter</span><span class="chip">pypdf</span><span class="chip">PyMuPDF</span><span class="chip">Tesseract OCR</span><span class="chip">Azure Document Intelligence</span><span class="chip">sql.js</span><span class="chip">SheetJS</span><span class="chip">V9 / V11 ERP</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row"><ul>
+        <li><strong>57% faster order checks:</strong> from about 75 minutes to 32 minutes per order.</li>
+        <li><strong>About $145K a year in sales engineering time.</strong> Three sales engineers checking 23 orders a week each get back about 49 hours a week combined, roughly 1.2 full-time positions, valued at their full pay and bonus over 50 working weeks. The same team can now check 2.3× as many orders.</li>
+        <li>1,929 rules across three product lines run on every order, so reviewers get a short list of what needs attention instead of comparing hundreds of fields by hand.</li>
+        <li>Errors are caught before an order reaches engineering, which prevents rework and delays on top of the time saved.</li>
+      </ul></dd>
+    </dl>
+
+    <div>
+      <p class="mini-head">How an order is checked</p>
+      <ol class="track five">
+        <li><b>Detect form type</b><span>AC traction, DC traction or hydraulic</span></li>
+        <li><b>Read the PDF</b><span>Fillable fields, OCR for scans, or Azure AI for handwriting</span></li>
+        <li><b>Extract CPQ XML</b><span>Both sources land in one SQLite database</span></li>
+        <li><b>Validate + compare</b><span>1,929 rules kept in CSV</span></li>
+        <li class="review"><b>Flagged items only</b><span>Color-coded results and CSV export</span></li>
+      </ol>
+    </div>
+
+    <div class="evidence">
+      <table>
+        <caption>Problems solved along the way: most were about data meaning, not code</caption>
+        <thead><tr><th>Problem</th><th>Root cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Unchecked boxes passing validation</td><td>The PDF stores an unchecked box as "/Off", which the rules read as a filled-in value</td><td>Separate blank logic for validation and for comparison, since "/Off" means different things in each</td></tr>
+          <tr><td>False "mismatch" and "missing" flags</td><td>Unchecked boxes compared against CPQ fields that legitimately don't exist</td><td>Treat an unchecked box with no CPQ field as agreement, not a gap</td></tr>
+          <tr><td>Numbers failing to match</td><td>CPQ exports some numbers with commas ("1,250")</td><td>Normalize number formats before comparing</td></tr>
+          <tr><td>Rules silently not firing</td><td>Stray spaces and tabs in rule files edited in Excel</td><td>Strip whitespace on load, so business users can keep editing in Excel safely</td></tr>
+          <tr><td>OCR inventing text in empty boxes</td><td>Tesseract returns noise when given a blank crop</td><td>Check for a blank field before OCR is attempted</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <p class="mini-head">Where it stands</p>
+      <ul class="statuslist">
+        <li><span class="status live">Live</span><span>PDF and CPQ extraction, validation, comparison, results export, and the CPQ field explorer</span></li>
+        <li><span class="status live">Live</span><span>Handwritten forms, through the Azure model trained on all three Data Form templates</span></li>
+        <li><span class="status demo">Validating</span><span>The OCR path for scanned forms, tested end to end against real scanned orders</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="case" id="c3" aria-labelledby="c3-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 3</span><span class="dept">Engineering + sales support</span><span class="status live">In production</span></div>
+      <h3 id="c3-h">On-demand report automation</h3>
+      <p class="sum">A scheduled AI task that picks up power and heat-loss report requests, pulls the job's documents from the company's document system, runs the numbers through the Excel calculator and emails the finished report back.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>Two departments, engineering and sales support, which both request these reports.</dd>
+      <dt>Use case</dt>
+      <dd>On-demand report generation from a document management system and an Excel calculator.</dd>
+      <dt>Problem</dt>
+      <dd>Many controller jobs need a power and heat-loss report. A senior executive built each one by hand: finding the job's data form, copying motor, voltage and option values into a BTU calculator, and laying out the result. Each report took about 2 hours, at about 15 reports a week, so the work consumed 30 hours of executive time every week.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>An intake path that picks up each request by job number and pulls the current data form from Docuware, skipping voided versions.</li>
+        <li>A skill that reads motor, voltage and option data into the Excel calculator, recomputes its formulas in Python, and produces a one-page report for every car.</li>
+        <li>Layout logic that picks one of five report formats from the job's flags.</li>
+        <li>A check that stops the run if the calculator's formulas change, instead of quietly producing wrong numbers.</li>
+      </ul></dd>
+      <dt>Adoption</dt>
+      <dd class="adopt-row">Requesters in both departments do nothing new: they send a request with a job number and get the finished report back by email with a consistent subject line. Completed and duplicate requests move out of the queue automatically.</dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Claude Skills</span><span class="chip">Scheduled tasks</span><span class="chip">Python</span><span class="chip">Excel</span><span class="chip">Docuware</span><span class="chip">Google Drive</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row"><ul>
+        <li><strong>About 2 hours to under 1 minute per report.</strong> 15 reports a week no longer take 30 hours of a senior executive's time.</li>
+        <li><strong>About $600K a year in executive time.</strong> 30 hours a week over 50 working weeks, valued at the executive's salary.</li>
+        <li>That time goes back to running the business, and both departments get their reports with no manual data entry.</li>
+        <li>Every value on a report can still be checked against the job's own data form.</li>
+      </ul></dd>
+    </dl>
+  </article>
+
+  <article class="case" id="c4" aria-labelledby="c4-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 4</span><span class="dept">Customers and contractors</span><span class="status live">Delivered</span></div>
+      <h3 id="c4-h">Interactive quote request forms</h3>
+      <p class="sum">At management's direction, rebuilt the fillable PDF forms that customers and contractors use to request a quote, for both product lines.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>Outside customers and contractors who fill the forms in, and the internal teams that read them.</dd>
+      <dt>Use case</dt>
+      <dd>Customer data intake.</dd>
+      <dt>Problem</dt>
+      <dd>Years of patching had left the forms long and fragile: hidden overlapping text under white boxes, buttons that rendered broken in Acrobat and Chrome, a Clear Form button that blanked itself, and dropdowns that wouldn't accept typed values.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>Compact, interactive rebuilds of both forms, with consistent checkboxes, auto-sizing fields and a Send Quote Request button.</li>
+        <li>Real fixes for the defects: built-in button appearances so they render the same in every common PDF viewer, a correctly scoped reset action, and editable dropdowns.</li>
+        <li>Cleaned page content, replacing stacked patches with one clean layer per page.</li>
+      </ul></dd>
+      <dt>Adoption</dt>
+      <dd class="adopt-row">Every original field name was preserved, so the processes and tools that read the forms kept working without changes. I wrote a complete change log so management could review and approve every change before release.</dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Python</span><span class="chip">ReportLab</span><span class="chip">pypdf</span><span class="chip">AcroForm</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row">Customers get cleaner forms that work in any common PDF viewer, and nothing downstream had to change.</dd>
+    </dl>
+  </article>
+
+  <article class="case" id="c5" aria-labelledby="c5-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 5</span><span class="dept">Data security</span><span class="status live">Built and tested</span></div>
+      <h3 id="c5-h">Data anonymizer for AI document processing</h3>
+      <p class="sum">A fail-closed privacy gate (rfq-anonymizer) that replaces every customer detail in a request email and its PDF attachments with a consistent stand-in before any AI step sees them, proves nothing leaked, and holds anything it can't verify.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>IT and data-security stakeholders who need to approve AI use on customer documents.</dd>
+      <dt>Use case</dt>
+      <dd>Data privacy before AI processing.</dd>
+      <dt>Problem</dt>
+      <dd>Request packages are full of customer data: building names and addresses, owners, contractors, consultants, contacts, job numbers and budgets. Blacking text out breaks the parser downstream, which then can't tell the owner from the contractor, and a black box drawn over PDF text leaves the text in the file.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>Layered detectors for known names, labeled fields, unlabeled building names, consultant file numbers, fixed patterns such as phone, email, address and job number, email signatures and PDF author fields. Technical content passes through untouched.</li>
+        <li>Two-phase replacement: every source is scanned first, then each value gets one consistent stand-in everywhere it appears, from the subject line to the PDF title block, bookmarks and file name.</li>
+        <li>True PDF redaction that deletes the original characters, scrubs metadata, bookmarks, comments, form fields and embedded files, and blanks logos and signatures.</li>
+        <li>An independent leak check that reopens the output from disk and exits PASS, REVIEW or FAIL so a scheduler can gate the next step on it.</li>
+        <li>A private key file, kept outside the shareable output, that restores real values only for a non-AI entry step at the very end.</li>
+      </ul></dd>
+      <dt>Security design</dt>
+      <dd><ul>
+        <li>Documented where the trust boundary sits: the gate runs before anything an AI can reach, and the restore step stays outside it.</li>
+        <li>Least privilege, fail-safe defaults and key separation: the AI side never holds the key, and an unverified package never moves on.</li>
+        <li>Honest labeling: the output is called pseudonymized, not anonymous, because a reversible key exists and context can still hint at identity.</li>
+      </ul></dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Python</span><span class="chip">PyMuPDF</span><span class="chip">pytest</span><span class="chip">YAML config</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row"><ul>
+        <li><strong>155 replacements, zero leaks</strong> on a real 50-page specification, with every page's technical content left word-for-word identical.</li>
+        <li>Tested against real-world document layouts, including building names hidden in unlabeled page headers, and each pattern is covered by its own regression test.</li>
+        <li>Fully working, with 37 automated tests and a synthetic sample dataset for walkthroughs. It runs as a standalone gate, ready to sit in front of any AI document step.</li>
+      </ul></dd>
+    </dl>
+  </article>
+
+  <article class="case" id="c6" aria-labelledby="c6-h">
+    <div class="case-top">
+      <div class="case-meta"><span class="label">Case 6</span><span class="dept">Engineering + sales</span><span class="status live">In daily use</span></div>
+      <h3 id="c6-h">Job History Search</h3>
+      <p class="sum">A desktop app that turns the CPQ system's export for every controller job into a searchable, nightly-refreshed database of every elevator car, replacing a master spreadsheet that was kept up by hand.</p>
+    </div>
+    <dl class="grid2">
+      <dt>Who it serves</dt>
+      <dd>Engineers, who look up how past jobs were configured, and sales and executives, who ask questions across the whole job history.</dd>
+      <dt>Use case</dt>
+      <dd>Data integration, search and reporting over CPQ configuration data.</dd>
+      <dt>Problem</dt>
+      <dd>When sales needed a past job with a particular combination of features, a rep walked over to engineering and asked whether anyone remembered one. The answer depended on an engineer's memory, or on digging through the paper files on their desk. Engineering's master list of jobs was an Excel sheet kept by hand, one row per elevator car with nearly 190 columns, and it couldn't answer questions across jobs. The data already existed in each job's CPQ export, but in a form no one could read directly: about 550 field types, where the number at the end of a field name can mean the car, a landing position or part of the name.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>A nightly importer that reads only new or changed job files, decodes every field into jobs, configurations and cars, and never lets an unreadable file erase a job's existing data.</li>
+        <li>A column engine driven by an admin-editable mapping file: 189 columns in 20 groups, so changing a column rebuilds every job's grid without re-reading any files.</li>
+        <li>Versioned publishing to the shared drive: each import writes a new SQLite database and switches a small pointer file to it, with rollback, so no one ever reads a half-written file.</li>
+        <li>A desktop app with four screens: an engineering grid with filters, sorting, quick search and Excel export; a plain-language search builder with value counts and trend charts for sales and executives; a parts search; and an admin screen for imports, data health and versions.</li>
+        <li>Two-way engineering input: notes and corrections save instantly, sync in the background and merge into the next nightly build. A correction the CPQ data later contradicts is flagged for review, never silently lost.</li>
+        <li>Links from each job to its engineering folder and to its documents in Docuware.</li>
+      </ul></dd>
+      <dt>Key decisions</dt>
+      <dd><ul>
+        <li><strong>Every search condition is checked one car at a time,</strong> so a multi-car job doesn't match "Hydro with a Maxton valve" just because one car is a Hydro and another has the valve.</li>
+        <li><strong>Rules live in config files, not code.</strong> Field decoding and column definitions are files admins can edit, and new field types are queued for review automatically.</li>
+        <li><strong>Built for locked-down PCs:</strong> no admin rights and nothing for IT to install. A local launcher copies the program down in parallel pieces, about 13× faster than running it off the network share, and keeps working from the last copy if the share is down.</li>
+      </ul></dd>
+      <dt>Security</dt>
+      <dd>The app's local server answers only on the user's own PC and only with a per-session key, job files are parsed with protections against hostile XML, and admin functions are limited to named admins.</dd>
+      <dt>Adoption</dt>
+      <dd class="adopt-row"><ul>
+        <li>Worked with an engineer who relies on the list every day as the end-user contact, to define the columns and the screens engineers actually need.</li>
+        <li>Kept the spreadsheet's column names and groups, so engineers see the list they already know.</li>
+        <li>Built a cutover path into the tool: a column-by-column comparison against the spreadsheet, a parallel run where engineers flag mismatches from any job, and migration of engineers' names, dates and notes.</li>
+        <li>Starts from a desktop shortcut and updates itself, and saved searches are links colleagues click to open.</li>
+      </ul></dd>
+      <dt>Tools</dt>
+      <dd class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">PyInstaller</span><span class="chip">defusedxml</span><span class="chip">openpyxl</span><span class="chip">pywin32</span><span class="chip">HTML / JavaScript</span><span class="chip">Tacton CPQ</span><span class="chip">Docuware</span><span class="chip">Windows Task Scheduler</span></dd>
+      <dt>Result</dt>
+      <dd class="result-row"><ul>
+        <li><strong>About 30 hours a week freed, worth about $85K a year.</strong> Three sales engineers asked engineering about 72 job-history questions a week, each taking about 30 minutes of a sales engineer's and an engineer's time, and only about 40% found a matching job. A search now takes a few minutes and every question gets an answer from the data. Estimated at their salaries over 50 working weeks.</li>
+        <li><strong>1,110 jobs, 1,402 configurations and 1,830 elevator cars</strong> searchable in one place, with about 190 data points each.</li>
+        <li><strong>About 345,000 values kept current every night</strong> with no manual data entry.</li>
+        <li>Questions that used to mean a walk to engineering and a search of someone's memory, such as which past jobs had both Feature A and Feature B, are answered in seconds by whoever is asking.</li>
+      </ul></dd>
+    </dl>
+  </article>
+</section>
+
+<section aria-labelledby="also-h">
+  <div class="sec-head">
+    <span class="label">Side project</span>
+    <h2 id="also-h">Outside the day job</h2>
+  </div>
+  <div class="also">
+    <article>
+      <h3>Blueprint-to-3D-print automation</h3>
+      <p>Turned a dozen scanned architectural permit drawings into a parametric CAD model of a full house and 38 print-ready STL parts at O scale (1:48). Python scripts read the dimensions off the scans and build every wall, opening and roof section. Every height and print setting lives in one file in real feet, so changing a single value rescales the whole model, for example to HO. Parts are split to fit a printer bed and keyed to slot together, and an automated check confirms every part is watertight before export.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">CadQuery</span><span class="chip">trimesh</span><span class="chip">Shapely</span><span class="chip">manifold3d</span><span class="chip">Poppler</span><span class="chip">STL</span></div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="skills-h">
+  <div class="sec-head">
+    <span class="label">Skills shown</span>
+    <h2 id="skills-h">What these builds demonstrate</h2>
+    <p>Business analysis carried all the way to a working, adopted system: gathering requirements, writing the rules, building the tool and supporting the people who use it.</p>
+  </div>
+  <div class="skills">
+    <div class="skill"><b>Change management and user adoption</b><span>Pilots, hands-on training, user guides, feedback logs and rollouts that don't disrupt how people work.</span><span class="where">Cases 1 · 2 · 3 · 4</span></div>
+    <div class="skill"><b>Requirements and process analysis</b><span>Mapped manual processes with the people doing them and defined what "correct" means before automating.</span><span class="where">Cases 1 · 2 · 4 · 6</span></div>
+    <div class="skill"><b>Business rules management</b><span>1,929 comparison rules and a shared house-rules file, all kept where the business can read and change them.</span><span class="where">Cases 1 · 2</span></div>
+    <div class="skill"><b>AI agent and workflow design</b><span>Multi-step agents with separate instructions, structured handoffs, scheduled runs and exception reporting.</span><span class="where">Cases 1 · 3</span></div>
+    <div class="skill"><b>Systems integration</b><span>Connected email, cloud storage, a CPQ system, a manufacturing ERP, a document management system and Excel without new servers.</span><span class="where">Cases 1 · 2 · 3 · 6</span></div>
+    <div class="skill"><b>Document AI and OCR</b><span>Text extraction, targeted OCR, a trained handwriting model, form engineering and true PDF redaction.</span><span class="where">Cases 1 · 2 · 4 · 5</span></div>
+    <div class="skill"><b>AI cost optimization</b><span>Model routing by step, batched browser actions, text-first inputs, lean prompts and plain code wherever judgment isn't needed.</span><span class="where">Cases 1 · 3</span></div>
+    <div class="skill"><b>Data modeling and SQL</b><span>SQLite schemas for the QA tools and the job history database, including flattened reporting views.</span><span class="where">Cases 2 · 6</span></div>
+    <div class="skill"><b>Data security</b><span>Fail-closed gates, key separation, credentials kept off shared drives, and no arbitrary code execution from rule files.</span><span class="where">Cases 2 · 5</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="certs-h">
+  <div class="sec-head">
+    <span class="label">Credentials</span>
+    <h2 id="certs-h">Certifications and education</h2>
+  </div>
+  <div class="skills">
+    <div class="skill"><b>Google Data Analytics Professional Certificate</b><span>Google, via Coursera</span></div>
+    <div class="skill"><b>Salesforce Certified Tableau Data Analyst</b><span>Salesforce</span></div>
+    <div class="skill"><b>Salesforce Certified Tableau Desktop Foundations</b><span>Salesforce</span></div>
+    <div class="skill"><b>Salesforce Certified Platform Foundations</b><span>Salesforce</span></div>
+    <div class="skill wide"><b>B.S. Business Administration</b><span>Sacramento State</span></div>
+  </div>
+</section>
+
+<footer>
+  <span>Customer names, job details, prices, accounts, source code and internal documents are removed. Only the sample rows in the evidence table are illustrative. Every result and figure on this page comes from real use of these tools.</span>
+  <span>Screenshots and a live walkthrough are available on request: christianfreed@gmail.com</span>
+</footer>
+
+</div>
+
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-email');
+  var addr = document.getElementById('email');
+  if(!btn || !addr) return;
+  btn.addEventListener('click', function(){
+    var text = addr.textContent.trim();
+    function selectIt(){
+      try{ var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){}
+      btn.textContent = 'Selected';
+    }
+    try{
+      navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'Copied'; }, selectIt);
+    }catch(e){ selectIt(); }
+    setTimeout(function(){ btn.textContent = 'Copy email'; }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
