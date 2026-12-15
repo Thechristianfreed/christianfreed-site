@@ -634,6 +634,77 @@ a:hover .go::after,.go:hover::after{transform:translateX(3px)}
 @keyframes sc-glow{0%,86%{opacity:0}88%,96%{opacity:1}92%{opacity:0}}
 /* scene-sc: end */
 
+/* scene-hh: start */
+/* Homepage hero, one little job site. A painter Christian rolls wet paint onto "Freed" (all widths); from
+   901px up a short amber tower crane behind the deck holds up the top two cards by their title bars, rigger
+   Christian riding the left hook. Written by private/tools/scenes/page_hero.py.
+   Nothing clickable moves: the deck cards no longer bob or lift. */
+.deck .shot{animation:none}
+.deck .shot:hover,.deck .shot:focus-visible{transform:none}
+.hero-top>.name{grid-area:1/1}
+.name .hh-w{display:inline-block;position:relative}
+.name .hh-w::after{content:"Freed";content:"Freed" / "";display:block;position:absolute;inset:0;color:transparent;pointer-events:none;user-select:none;opacity:0;
+  background:linear-gradient(104deg,transparent 33%,rgba(255,255,255,.18) 40%,rgba(255,255,255,.5) 46%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.5) 54%,rgba(255,255,255,.18) 60%,transparent 67%) no-repeat;
+  background-size:240% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+.name .hh-paint{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline;pointer-events:none}
+.name .hh-fig{display:block;position:absolute;left:-.035em;bottom:0;height:max(.68em,66px)}
+.name .hh-rig{display:block;position:absolute;inset:0}
+.hh-L{position:absolute;display:block;height:auto;max-width:none;pointer-events:none}
+.hh-calm{opacity:0}
+.hh-sp{transform-origin:50% 50%}
+.hh-toggle:focus-visible{outline-color:var(--brand)}
+.hh-toggle{position:relative;left:auto;top:auto;grid-column:1;grid-row:1;align-self:end;justify-self:end;margin-bottom:.2em}
+.hh-crane,.hh-hang{display:none}
+@media (min-width:901px){
+  /* room above the deck for the crane; the top pair of cards hangs in it, the bottom pair stays put */
+  .deck{--hh-f:min(13.2vw,200px);--hh-g:max(var(--hh-f) * .6,96px);height:calc(var(--hh-f) * 1.72 + var(--hh-g));min-height:calc(220px + var(--hh-g))}
+  .shot:nth-child(1){top:var(--hh-g)}
+  .shot:nth-child(2){top:calc(var(--hh-g) + var(--hh-f) * .086)}
+  .shot:nth-child(1),.shot:nth-child(2){overflow:visible}
+  .shot:nth-child(1) .bar,.shot:nth-child(2) .bar{border-radius:11px 11px 0 0}
+  .shot:nth-child(1)>img,.shot:nth-child(2)>img{border-radius:0 0 11px 11px}
+  .hero{overflow-x:clip}
+  /* the crane box: jib tip at 2% of the deck, mast at 84% (so the counterweight stays on screen at 901px), jib's bottom chord at a third of the room above */
+  .hh-crane{display:block;position:absolute;pointer-events:none;top:calc(var(--hh-g) * .34);
+    width:calc(82% / var(--hh-span));left:calc(2% - 82% / var(--hh-span) * var(--hh-tip))}
+  .hh-crane .hh-ctop{z-index:6}
+  .hh-crane .hh-cmast{z-index:0}
+  .shot .hh-hang{display:block;position:absolute;top:0;pointer-events:none;z-index:1}
+  .shot .hh-hang img.hh-L{background:none}
+  .hh-rider{left:24%;height:calc(var(--hh-g) * .78)}
+  .hh-hook{left:64%;height:calc(var(--hh-g) * .78 * 68 / 221)}
+  .hh-cable{position:absolute;width:2px;margin-left:-1px;translate:0 -100%;transform-origin:50% 100%;background:#3a3d42;border-radius:1px}
+  .hh-c1{height:calc(var(--hh-g) * .12);rotate:4deg}
+  .hh-c2{height:calc(var(--hh-g) * .75);rotate:-3deg}
+}
+/* armed: the moment before the intro */
+.hero.hh-armed .hh-calm{opacity:1}
+.hero.hh-armed .hh-smile{opacity:0}
+.hero.hh-armed .hh-sp{scale:0}
+.hero.hh-armed .hh-cable{transform:skewX(9deg)}
+/* the intro: under 2 s */
+.hero.hh-play .hh-w::after{animation:hh-sweep 1.35s cubic-bezier(.45,.05,.55,.95) .05s both}
+.hero.hh-play .hh-rig{animation:hh-roll 1.35s ease-in-out .05s both}
+.hero.hh-play .hh-calm{animation:hh-hold 1.45s steps(1,end) both}
+.hero.hh-play .hh-smile{animation:hh-in .3s cubic-bezier(.3,1.5,.5,1) 1.45s both}
+.hero.hh-play .hh-sp{animation:hh-pop .4s cubic-bezier(.3,1.6,.5,1) 1.35s both}
+.hero.hh-play .hh-sp2{animation-delay:1.5s}
+.hero.hh-play .hh-cable{animation:hh-taut .9s ease-out .15s both}
+.hero.hh-play .hh-c2{animation-delay:.3s}
+/* then two tiny idle loops, done in about 30 s */
+.hero.hh-idle .hh-rig{animation:hh-dab 9s ease-in-out 1s 3}
+.hero.hh-idle .hh-rider{animation:hh-sway 6s ease-in-out 5}
+.hero.hh-off *,.hero.hh-paused *,.hero.hh-off .hh-w::after,.hero.hh-paused .hh-w::after{animation-play-state:paused!important}
+@keyframes hh-sweep{0%{opacity:1;background-position:100% 0}85%{opacity:1}100%{opacity:0;background-position:0% 0}}
+@keyframes hh-roll{0%,100%{rotate:0deg;translate:0 0}25%,75%{rotate:-3deg;translate:-.015em 0}50%{rotate:1deg;translate:.01em 0}}
+@keyframes hh-hold{0%{opacity:1}100%{opacity:0}}
+@keyframes hh-in{0%{opacity:0;scale:.85}100%{opacity:1;scale:1}}
+@keyframes hh-pop{0%{scale:0;rotate:-40deg}100%{scale:1;rotate:0deg}}
+@keyframes hh-taut{0%{transform:skewX(9deg)}35%{transform:skewX(-6deg)}55%{transform:skewX(3deg)}75%{transform:skewX(-1.5deg)}100%{transform:skewX(0)}}
+@keyframes hh-dab{0%,90%,100%{rotate:0deg}93%{rotate:-3deg}96%{rotate:1deg}}
+@keyframes hh-sway{0%,100%{rotate:0deg}25%{rotate:1deg}75%{rotate:-1deg}}
+/* scene-hh: end */
+
 /* ---------- where it started ---------- */
 .origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .origin h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin-bottom:20px}
