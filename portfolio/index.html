@@ -288,7 +288,7 @@ ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; fon
     <p>Each case study names the team it serves, the problem it solves, and how that team was brought on board.</p>
   </div>
   <ol class="index">
-    <li><a href="#c1"><span class="n">01</span><span class="k">Sales · AI extraction and system integration</span><span class="status live">In production</span><span class="t">AI request-to-quote automation</span><span class="d">AI agents read long technical specs and enter the results into the CPQ system. 4× the daily throughput and 32% more accurate than manual work.</span></a></li>
+    <li><a href="#c1"><span class="n">01</span><span class="k">Sales · AI extraction and system integration</span><span class="status live">In production</span><span class="t">AI request-to-quote automation</span><span class="d">AI agents read every request, from email threads and long specs to drawings and nameplate photos, and enter the results into the CPQ system. 4× the daily throughput and 32% more accurate than manual work.</span></a></li>
     <li><a href="#c2"><span class="n">02</span><span class="k">Sales engineering · Quality control</span><span class="status live">In production</span><span class="t">Order QA app with OCR and handwriting AI</span><span class="d">Checks every order against the CPQ configuration with 1,929 rules, 57% faster than by hand. Rolled out through a pilot, training and a user guide.</span></a></li>
     <li><a href="#c3"><span class="n">03</span><span class="k">Engineering + sales support · Reporting</span><span class="status live">In production</span><span class="t">On-demand report automation</span><span class="d">Power and heat-loss reports that took a senior executive about 2 hours each now arrive in under a minute, freeing about $600K a year of executive time.</span></a></li>
     <li><a href="#c4"><span class="n">04</span><span class="k">Customers and contractors · Data intake</span><span class="status live">Delivered</span><span class="t">Interactive quote request forms</span><span class="d">Rebuilt the forms customers fill out, at management's direction, without breaking any process downstream.</span></a></li>
@@ -350,20 +350,21 @@ ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; fon
     <div class="case-top">
       <div class="case-meta"><span class="label">Case 1</span><span class="dept">Sales</span><span class="status live">In production</span></div>
       <h3 id="c1-h">AI request-to-quote automation</h3>
-      <p class="sum">AI agents that read the technical documents sales reps send in, fill a structured form with a source for every value, and enter the result into the company's CPQ system through the browser.</p>
+      <p class="sum">AI agents that read everything a quote request arrives with, from the email thread to specs, drawings, data sheets and site photos, turn it into an accurate RFQ with a source for every value, flag where the sources contradict each other, and enter the result into the company's CPQ system through the browser.</p>
     </div>
     <dl class="grid2">
       <dt>Who it serves</dt>
       <dd>Regional sales reps, who send quote requests and get finished quotes back.</dd>
       <dt>Use case</dt>
-      <dd>AI document extraction plus hands-free data entry into a business system with no API access.</dd>
+      <dd>AI extraction across emails, documents, drawings and photos, plus hands-free data entry into a business system with no API access.</dd>
       <dt>Problem</dt>
-      <dd>Requests arrive with specifications of 90 to 200 pages, formatted differently by every consultant, and the few dozen values that matter are scattered through them. Each one then had to be re-keyed into a configure-price-quote (CPQ) system by hand. The work also has real judgment calls, and a confident wrong value costs more than a slow right one.</dd>
+      <dd>Requests don't arrive as one clean specification. They come as email threads from installers, sales reps and customers, and the attachments can be anything: specifications of 90 to 200 pages formatted differently by every consultant, customer RFQs, equipment data sheets, electrical drawings, building plans, motor data sheets, site photos, and phone photos of motor nameplates. The few dozen values that matter are scattered across all of it, and the sources often disagree: the email says one thing, the spec another, the nameplate photo a third. Each value had to be found by hand, reconciled, and re-keyed into a configure-price-quote (CPQ) system. The work also has real judgment calls, and a confident wrong value costs more than a slow right one.</dd>
       <dt>What I built</dt>
       <dd><ul>
-        <li>An Apps Script intake that files each request and its useful attachments into a numbered job folder, first in, first out, and moves folders along by a status marker.</li>
+        <li>An Apps Script intake that files each request and every attachment into a numbered job folder, first in, first out, and moves folders along by a status marker.</li>
         <li>A Python triage script that keyword-scores every page of a long PDF and passes only the relevant ones to the AI step.</li>
-        <li>An extraction agent that identifies the product type, fills the matching fillable PDF, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+        <li>An extraction agent that reads the whole request: the email thread from installers, reps and customers, and every attachment, from customer RFQs, specs, data sheets, electrical drawings and building plans to motor data sheets, site photos and photos of motor nameplates. It identifies the product type, fills the matching fillable RFQ PDF, and writes an evidence table tagging each value as explicit or inferred, with its basis.</li>
+        <li>Cross-checking across sources: when the email, the spec, a drawing and a nameplate photo disagree, the conflict is flagged with each source cited, instead of one value being picked silently.</li>
         <li>A browser agent that finds the right account, creates the opportunity, builds one configuration per car or car group, adds alternates, and generates the quote.</li>
         <li>Scheduled runs with a structured handoff file between agents, one shared house-rules file every step reads first, and guards against duplicate or repeat jobs.</li>
         <li>A link to the company's V9 / V11 manufacturing ERP, which tracks each custom order from raw components through assembly. Quote data can flow into it without re-keying, and it can later be pulled back out to compare each estimate against actual labor and material cost.</li>
@@ -375,7 +376,7 @@ ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; fon
         <li>New versions run as separate copies beside the live pipeline until they're proven, so the people relying on it never see a broken run.</li>
       </ul></dd>
       <dt>Built-in checks</dt>
-      <dd class="review-row">Values the documents can't settle are flagged instead of guessed, and each run's notification lists the open items. Every job leaves a filled form, an evidence table, a result record and a handoff file, so any quote can be traced back to the source document and the rule behind each choice.</dd>
+      <dd class="review-row">Values the documents can't settle, and values the sources disagree on, are flagged instead of guessed, and each run's notification lists the open items. Every job leaves a filled form, an evidence table, a result record and a handoff file, so any quote can be traced back to the source document and the rule behind each choice.</dd>
       <dt>Cost controls</dt>
       <dd>The extraction agent runs on Opus and the CPQ agent on Sonnet. Each configurator step is filled in one batched script call, and a Selenium script can take over CPQ entry with no model cost at all. See "How I keep AI spend predictable" above.</dd>
       <dt>Tools</dt>
@@ -398,10 +399,10 @@ ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; fon
     <div>
       <p class="mini-head">How the agents are wired</p>
       <ol class="track">
-        <li><b>Email intake</b><span>Apps Script watches the inbox</span></li>
-        <li><b>Job queue</b><span>Files filed into numbered Drive folders</span></li>
+        <li><b>Email intake</b><span>Each request and every attachment filed into a numbered Drive folder</span></li>
         <li><b>Python triage</b><span>Relevant pages cut from long PDFs</span></li>
-        <li><b>Extraction agent</b><span>Form filled, every value sourced</span></li>
+        <li><b>Extraction agent</b><span>Reads the emails, documents, drawings and photos; RFQ filled, every value sourced</span></li>
+        <li><b>Cross-check</b><span>Contradictions between sources flagged, not guessed</span></li>
         <li><b>Browser agent</b><span>Builds the configuration in CPQ</span></li>
         <li class="review"><b>Exception review</b><span>A person checks only what was flagged</span></li>
       </ol>
@@ -412,8 +413,9 @@ ol.adopt .skill b::before{content:counter(adopt, decimal-leading-zero) "  "; fon
         <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Basis</th></tr></thead>
         <tbody>
           <tr><td>Job type</td><td>Hydraulic</td><td><span class="tag exp">Explicit</span></td><td>Spec section on hydraulic elevator equipment</td></tr>
-          <tr><td>Pump motor HP</td><td>Chart value</td><td><span class="tag inf">Inferred</span></td><td>Not stated; sized from speed and capacity chart</td></tr>
-          <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag inf">Inferred</span></td><td>Spec silent; flagged for review</td></tr>
+          <tr><td>Motor voltage</td><td>208 V</td><td><span class="tag exp">Explicit</span></td><td>Motor nameplate photo, matching the electrical drawing</td></tr>
+          <tr><td>Pump motor HP</td><td>Needs confirmation</td><td><span class="tag inf">Conflict</span></td><td>The spec and the nameplate photo disagree; both cited and flagged for review</td></tr>
+          <tr><td>Rear doors</td><td>Needs confirmation</td><td><span class="tag inf">Inferred</span></td><td>Spec and emails silent; flagged for review</td></tr>
         </tbody>
       </table>
     </div>
