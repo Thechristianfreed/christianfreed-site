@@ -131,6 +131,98 @@ a:hover .go::after,.go:hover::after{transform:translateX(3px)}
 .ph b{font:700 13px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
 .ph span{font:500 13px/1.4 var(--f-body);opacity:.85}
 
+/* ---------- scrapbook scenes, animated (written by the scene builder; edit it there) ---------- */
+/* scenes: start */
+.scene-host{position:relative}
+.scene-host>a{display:block}
+.scene{background:#FAF7F0;container-type:inline-size}
+.scene .stage{position:absolute;inset:0}
+.scene .L{position:absolute;display:block;height:auto;max-width:none;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.scene .rig,.scene .mrig,.scene .fly,.scene .slot,.scene .hopper{position:absolute;inset:0}
+.scene .wheel-clip{position:absolute;clip-path:ellipse(50% 50% at 50% 50%)}
+.scene .wheel{position:absolute;display:block;max-width:none;height:auto;transform-origin:50% 50%}
+.scene .speed i{position:absolute;height:.42cqw;border-radius:99px;background:#15171A}
+.scene .fly-p{position:absolute;display:block;height:auto;max-width:none;opacity:0}
+.scene .light{position:absolute;aspect-ratio:1;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFF4D6 0 22%,#FFB547 38%,rgba(255,150,40,.45) 55%,rgba(255,150,40,0) 72%)}
+.scene .sp,.scene .burst-coral{transform-origin:50% 50%}
+.scene .estimate{transform-origin:50% 0}
+.scene .hp{transform-origin:50% 100%}
+.scene-toggle{position:absolute;left:1.2%;top:2.2%;z-index:2;width:clamp(24px,2.4vw,34px);height:clamp(24px,2.4vw,34px);
+  border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(21,23,26,.25);
+  cursor:pointer;opacity:.75;display:grid;place-items:center}
+.scene-toggle[hidden]{display:none}
+.scene-toggle:hover,.scene-toggle:focus-visible{opacity:1}
+.scene-toggle:focus-visible{outline:3px solid #2A54D6;outline-offset:2px}
+.scene-toggle::before{content:"";width:30%;height:36%;border-left:3px solid #15171A;border-right:3px solid #15171A;box-sizing:border-box}
+.scene-toggle[aria-pressed="true"]::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;
+  border-color:transparent transparent transparent #15171A;margin-left:3px}
+
+/* armed: the moment before the intro */
+.scene.armed .estimate{translate:var(--px) var(--py)}
+.scene.armed .burst-coral,.scene.armed .sp{scale:0}
+
+/* the intro, once */
+.scene.play .rig{animation:qa-bounce .34s ease-in-out 9}
+.scene.play .wheel{animation:qa-spin .42s linear 7}
+.scene.play .runner-head{animation:qa-jitter .34s ease-in-out 9}
+.scene.play .speed i{animation:qa-stream .5s linear var(--d) 6}
+.scene.play .fly-p{animation:qa-fly 1.25s cubic-bezier(.3,.1,.5,1) var(--delay) both}
+.scene.play .hp{animation:qa-jig .26s ease-in-out calc(1s + var(--d)) 8,qa-gulp 2.7s ease-in-out calc(2.15s + var(--d)) both}
+.scene.play .mrig{animation:qa-shake .7s linear 2.35s}
+.scene.play .light{animation:qa-blink .26s steps(1) 2.25s 6}
+.scene.play .estimate{animation:qa-print .9s cubic-bezier(.25,1.4,.5,1) 3s both}
+.scene.play .burst-coral{animation:qa-pop .5s cubic-bezier(.3,1.6,.5,1) 3.7s both}
+.scene.play .sp{animation:qa-pop .4s cubic-bezier(.3,1.6,.5,1) calc(3.9s + var(--d)) both}
+.scene.play .after-head{animation:qa-nod .8s ease-in-out 4s}
+.scene.play .paper{animation:qa-flutter 2.4s ease-in-out infinite}
+
+/* then small idle loops */
+.scene.idle .rig{animation:qa-bob 2.8s ease-in-out infinite}
+.scene.idle .wheel{animation:qa-spin 2.8s linear infinite}
+.scene.idle .speed i{animation:qa-stream 1.6s linear var(--d) infinite}
+.scene.idle .paper{animation:qa-flutter 2.4s ease-in-out infinite}
+.scene.idle .p1{animation-duration:3.1s;animation-direction:reverse}
+.scene.idle .burst-amber{animation:qa-sway 7s ease-in-out infinite}
+.scene.idle .mrig{animation:qa-hum 5s linear infinite}
+.scene.idle .hp{animation:qa-churn calc(2.4s + var(--d) * 5) ease-in-out infinite,qa-dip 5s ease-in-out infinite}
+.scene.idle .light{animation:qa-glow 5s steps(1) infinite}
+.scene.idle .estimate{animation:qa-flap 3.4s ease-in-out infinite}
+.scene.idle .burst-coral{animation:qa-breathe 3.2s ease-in-out infinite}
+.scene.idle .sp{animation:qa-twinkle 2.2s ease-in-out var(--d) infinite}
+.scene.idle .after-head{animation:qa-nod 6s ease-in-out 1s infinite}
+
+.scene.paused *,.scene.offscreen *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important;translate:none!important;scale:none!important;rotate:none!important}}
+
+@keyframes qa-bounce{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.55cqw;rotate:-.7deg}}
+@keyframes qa-bob{0%,30%,100%{translate:0 0;rotate:0deg}8%,22%{translate:0 -.3cqw;rotate:-.4deg}15%{translate:0 0;rotate:0deg}}
+@keyframes qa-spin{to{rotate:360deg}}
+@keyframes qa-jitter{0%,100%{rotate:0deg}50%{rotate:3deg}}
+@keyframes qa-stream{0%{translate:1.2cqw 0;opacity:0}20%{opacity:1}100%{translate:-2.4cqw 0;opacity:0}}
+@keyframes qa-fly{0%{opacity:0;translate:0 0;rotate:0deg;scale:1}
+  8%{opacity:1}
+  50%{translate:var(--mx) var(--my);rotate:calc(var(--r) * .5)}
+  78%{translate:var(--ex) var(--ey);rotate:var(--r);scale:.75}
+  100%{translate:var(--ex) var(--dy);rotate:calc(var(--r) * 1.2);scale:.55;opacity:1}}
+@keyframes qa-jig{0%,100%{rotate:0deg}25%{rotate:calc(var(--s) * 2.2deg)}75%{rotate:calc(var(--s) * -2.2deg)}}
+@keyframes qa-gulp{0%{translate:0 0}10%{translate:0 -.35cqw}32%,66%{translate:0 var(--sink)}88%{translate:0 -.45cqw}100%{translate:0 0}}
+@keyframes qa-churn{0%,100%{rotate:0deg;scale:1}30%{rotate:calc(var(--s) * 1.6deg);scale:1.012 .988}65%{rotate:calc(var(--s) * -1.2deg);scale:.992 1.015}}
+@keyframes qa-dip{0%,84%,100%{translate:0 0}90%{translate:0 .8cqw}96%{translate:0 -.15cqw}}
+@keyframes qa-shake{0%,100%{translate:0 0;rotate:0deg}10%,50%,90%{translate:-.18cqw 0;rotate:-.6deg}30%,70%{translate:.18cqw 0;rotate:.6deg}}
+@keyframes qa-blink{0%{opacity:1}50%{opacity:0}}
+@keyframes qa-print{0%{translate:var(--px) var(--py)}100%{translate:0 0}}
+@keyframes qa-pop{0%{scale:0}100%{scale:1}}
+@keyframes qa-nod{0%,100%{rotate:0deg}30%{rotate:-5deg}60%{rotate:3deg}}
+@keyframes qa-flutter{0%,100%{rotate:0deg;translate:0 0}50%{rotate:-7deg;translate:-.25cqw -.3cqw}}
+@keyframes qa-sway{0%,100%{rotate:0deg;scale:1}50%{rotate:4deg;scale:1.03}}
+@keyframes qa-hum{0%,88%,100%{translate:0 0;rotate:0deg}90%,94%,98%{translate:-.08cqw 0;rotate:-.3deg}92%,96%{translate:.08cqw 0;rotate:.3deg}}
+@keyframes qa-glow{0%,86%{opacity:0}88%,96%{opacity:1}92%{opacity:0}}
+@keyframes qa-flap{0%,100%{rotate:0deg}50%{rotate:1.6deg}}
+@keyframes qa-breathe{0%,100%{scale:1;rotate:0deg}50%{scale:1.05;rotate:3deg}}
+@keyframes qa-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
+/* scenes: end */
+
 /* ---------- where it started ---------- */
 .origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .origin h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin-bottom:20px}

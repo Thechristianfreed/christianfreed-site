@@ -5,7 +5,7 @@
     var art = img.closest('.art');
     if (art) { art.classList.add('missing'); img.remove(); }
   }
-  document.querySelectorAll('.art img').forEach(function (img) {
+  document.querySelectorAll('.art > img').forEach(function (img) {
     if (img.complete && img.naturalWidth === 0) markMissing(img);
     else img.addEventListener('error', function () { markMissing(img); });
   });
@@ -57,6 +57,57 @@
     });
     svg.addEventListener('mouseleave', hide);
   });
+
+  // scenes: start
+
+  // Animated scrapbook scenes: the intro plays once when the scene scrolls into view, then small
+  // idle loops. The button pauses it, and pressing it again starts it over from the top. Off screen
+  // it pauses; with reduced motion it stays on the still final frame.
+  (function () {
+    if (!window.IntersectionObserver || !window.matchMedia) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var INTRO = 5200;
+    document.querySelectorAll('.scene').forEach(function (fig) {
+      var host = fig.closest('.scene-host') || fig.parentNode;
+      var btn = host.querySelector('.scene-toggle');
+      var label = btn && btn.querySelector('.sr');
+      var timer = 0, started = false, visible = false, cut = false;
+      var ready = Promise.all(Array.prototype.map.call(fig.querySelectorAll('img'), function (img) {
+        return img.decode ? img.decode().catch(function () {}) : null;
+      }));
+      var play = function () {
+        started = true; cut = false;
+        fig.classList.remove('play', 'idle');
+        fig.classList.add('armed');
+        void fig.offsetWidth;
+        fig.classList.remove('armed');
+        fig.classList.add('play');
+        clearTimeout(timer);
+        timer = setTimeout(function () { fig.classList.remove('play'); fig.classList.add('idle'); }, INTRO);
+      };
+      fig.replay = play;
+      fig.classList.add('armed');
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+          var paused = fig.classList.toggle('paused');
+          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          if (label) label.textContent = paused ? 'Play animation from the start' : 'Pause animation';
+          if (!paused) play();
+        });
+      }
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        fig.classList.toggle('offscreen', !visible);
+        if (!visible && fig.classList.contains('play')) { clearTimeout(timer); cut = true; }
+        if (visible && !fig.classList.contains('paused') && (!started || cut)) {
+          started = true;
+          ready.then(function () { if (visible) play(); });
+        }
+      }, { threshold: 0.45 }).observe(fig);
+    });
+  })();
+  // scenes: end
 
   // Footer year.
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
