@@ -543,6 +543,96 @@ a:hover .go::after,.go:hover::after{transform:translateX(3px)}
 @keyframes gn-flap{0%,100%{rotate:0deg}50%{rotate:-14deg}}
 
 /* scene-gn: end */
+/* scene-sc: start */
+.scene-sc .sc-rig,.scene-sc .sc-walkin,.scene-sc .sc-walkout,.scene-sc .sc-kb{position:absolute;inset:0}
+.scene-sc .sc-light{position:absolute;aspect-ratio:1;border-radius:50%;opacity:0;background:radial-gradient(circle,#FFF4D6 0 22%,#FFB547 38%,rgba(255,150,40,.45) 55%,rgba(255,150,40,0) 72%)}
+.scene-sc .sc-push,.scene-sc .sc-push-talk,.scene-sc .sc-push-yell,.scene-sc .sc-door,.scene-sc .sc-cab-back,.scene-sc .sc-sword,.scene-sc .sc-tag,.scene-sc .sc-mouth,.scene-sc .sc-poof,.scene-sc .sc-fly,.scene-sc .sc-walkin{opacity:0}
+.scene-sc .sc-sp,.scene-sc .sc-burst-coral,.scene-sc .sc-burst-amber,.scene-sc .sc-stamp,.scene-sc .sc-poof,.scene-sc .sc-fly{transform-origin:50% 50%}
+
+/* armed: the moment before the intro */
+.scene-sc.armed .sc-tada,.scene-sc.armed .sc-tada-head,.scene-sc.armed .sc-stamp,.scene-sc.armed .sc-peek,.scene-sc.armed .sc-lock,.scene-sc.armed .sc-walkout,.scene-sc.armed .sc-door-open{opacity:0}
+.scene-sc.armed .sc-push,.scene-sc.armed .sc-push-talk,.scene-sc.armed .sc-door,.scene-sc.armed .sc-walkin{opacity:1}
+.scene-sc.armed .sc-walkin{translate:42.812cqw 0}
+.scene-sc.armed .sc-sp,.scene-sc.armed .sc-burst-coral,.scene-sc.armed .sc-bubble{scale:0}
+
+/* the intro, once; then the idle loops, in the same lists so the swap to .idle restarts nothing */
+.scene-sc:is(.play,.idle) .sc-rig{animation:sc-rig 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-cab-back{animation:sc-back 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-door{animation:sc-door 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-door-open{animation:sc-dooropen 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-walkin{animation:sc-docin 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-doc-before{animation:sc-waddle .3s ease-in-out 0s 5}
+.scene-sc:is(.play,.idle) .sc-walkout{animation:sc-docout 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-doc-after{animation:sc-waddle .34s ease-in-out 8.75s 3,sc-squash 11.0s linear both,sc-bob 3.2s ease-in-out 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-stamp{animation:sc-stamp 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-light{animation:sc-light 11.0s linear both,sc-glow 5s steps(1) 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-push{animation:sc-push 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-push-talk{animation:sc-talk 11.0s linear both,sc-gab .5s ease-in-out 0s 20}
+.scene-sc:is(.play,.idle) .sc-push-yell{animation:sc-yell 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-tada{animation:sc-tada 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-tada-head{animation:sc-tada 11.0s linear both,sc-nod 6s ease-in-out 12.6s infinite}
+.scene-sc:is(.play,.idle) .sc-bubble{animation:sc-say 11.0s linear both,sc-float 4s ease-in-out 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-lid{animation:sc-lid 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-mouth{animation:sc-mouth 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-peek{animation:sc-peek 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-lock{animation:sc-lock 11.0s linear both,sc-jiggle 5.5s ease-in-out 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-poof{animation:sc-poof 11.0s linear both}
+.scene-sc:is(.play,.idle) .sc-fly{animation:sc-fly 11.0s linear both;animation-delay:var(--d)}
+.scene-sc:is(.play,.idle) .sc-burst-amber{animation:sc-sway 7s ease-in-out 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-burst-coral{animation:sc-coral 11.0s cubic-bezier(.3,1.6,.5,1) both,sc-breathe 3.2s ease-in-out 11.6s infinite}
+.scene-sc:is(.play,.idle) .sc-sp{animation:sc-pop 11.0s cubic-bezier(.3,1.6,.5,1) both,sc-twinkle 2.2s ease-in-out calc(11.6s + var(--d)) infinite}
+.scene-sc:is(.play,.idle) .sc-sword-0{animation:sc-sw0 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-sword-1{animation:sc-sw1 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-sword-2{animation:sc-sw2 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-kb0{animation:sc-kb0 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-kb1{animation:sc-kb1 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-kb2{animation:sc-kb2 11.0s cubic-bezier(.45,0,.4,1) both}
+.scene-sc:is(.play,.idle) .sc-kebab-0{animation:sc-slide0 11.0s ease-in both}
+.scene-sc:is(.play,.idle) .sc-kebab-1{animation:sc-slide1 11.0s ease-in both}
+.scene-sc:is(.play,.idle) .sc-kebab-2{animation:sc-slide2 11.0s ease-in both}
+
+@keyframes sc-rig{0.000%{translate:0 0;rotate:0deg;scale:1 1}17.727%{translate:0 0;rotate:0deg}18.091%{translate:0.156cqw 0;rotate:.8deg}19.273%{translate:0 0;rotate:0deg}23.727%{translate:0 0;rotate:0deg}24.182%{translate:0.469cqw 0;rotate:1.6deg}24.909%{translate:-0.208cqw 0;rotate:-.8deg}25.818%{translate:0 0;rotate:0deg}29.182%{translate:0 0;rotate:0deg}29.636%{translate:0.469cqw 0;rotate:1.6deg}30.364%{translate:-0.208cqw 0;rotate:-.8deg}31.273%{translate:0 0;rotate:0deg}34.636%{translate:0 0;rotate:0deg}35.091%{translate:0.469cqw 0;rotate:1.6deg}35.818%{translate:-0.208cqw 0;rotate:-.8deg}36.727%{translate:0 0;rotate:0deg}37.455%{scale:1 1;translate:0 0.000cqw}39.000%{scale:0.03 1;translate:0 -0.521cqw}40.545%{scale:-1 1;translate:0 0.000cqw}42.091%{scale:0.03 1;translate:0 -0.521cqw}43.636%{scale:1 1;translate:0 0.000cqw}45.182%{scale:0.03 1;translate:0 -0.521cqw}46.727%{scale:-1 1;translate:0 0.000cqw}48.273%{scale:0.03 1;translate:0 -0.521cqw}49.818%{scale:1 1;translate:0 0.000cqw}79.000%{translate:0 0;rotate:0deg}79.455%{translate:-0.260cqw 0;rotate:-1deg}80.545%{translate:0 0;rotate:0deg}100.000%{translate:0 0;rotate:0deg;scale:1 1}}
+@keyframes sc-back{0.000%{opacity:0}38.991%{opacity:0}39.000%{opacity:1}42.082%{opacity:1}42.091%{opacity:0}45.173%{opacity:0}45.182%{opacity:1}48.264%{opacity:1}48.273%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-door{0.000%{opacity:0;scale:.25 1}16.273%{opacity:0;scale:.25 1}16.364%{opacity:1;scale:.25 1}17.545%{scale:1.05 1}18.182%{scale:1 1}78.000%{opacity:1;scale:1 1}79.091%{opacity:1;scale:.2 1}79.100%{opacity:0}100.000%{opacity:0;scale:1 1}}
+@keyframes sc-dooropen{0.000%{opacity:1}16.355%{opacity:1}16.364%{opacity:0}79.091%{opacity:0;scale:.4 1}79.100%{opacity:1;scale:.4 1}80.545%{scale:1.25 1}81.818%{scale:1 1}100.000%{opacity:1;scale:1 1}}
+@keyframes sc-docin{0.000%{opacity:1;translate:42.812cqw 0;scale:1}13.636%{translate:0 0;scale:1;opacity:1}14.727%{translate:0 -0.312cqw;scale:.96}16.182%{translate:0 0.208cqw;scale:.84;opacity:0}100.000%{opacity:0}}
+@keyframes sc-waddle{0%,100%{rotate:-5deg;translate:0 0}50%{rotate:5deg;translate:0 -.5cqw}}
+@keyframes sc-docout{0.000%{opacity:0;translate:-41.146cqw 0;scale:.9}79.545%{opacity:0;translate:-41.146cqw 0;scale:.9}79.636%{opacity:1}81.364%{translate:-39.062cqw 0;scale:1}90.909%{translate:0 0;scale:1}100.000%{opacity:1;translate:0 0;scale:1}}
+@keyframes sc-squash{0.000%{scale:1 1}93.091%{scale:1 1}93.818%{scale:1.06 .9}95.455%{scale:.98 1.03}96.545%{scale:1 1}100.000%{scale:1 1}}
+@keyframes sc-stamp{0.000%{opacity:0}92.000%{opacity:0;scale:2.4;rotate:-22deg}92.091%{opacity:1}93.545%{scale:.9;rotate:2deg}94.727%{scale:1;rotate:0deg}100.000%{opacity:1;scale:1}}
+@keyframes sc-light{0.000%{opacity:0}89.545%{opacity:0}89.636%{opacity:1}90.909%{opacity:0}91.818%{opacity:1}93.636%{opacity:1}95.455%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-talk{0.000%{opacity:1}20.000%{opacity:1}20.009%{opacity:0}36.818%{opacity:0}36.827%{opacity:1}70.818%{opacity:1}70.909%{opacity:0}75.909%{opacity:0}75.918%{opacity:1}95.455%{opacity:1}95.464%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-yell{0.000%{opacity:0}20.000%{opacity:0}20.009%{opacity:1}36.818%{opacity:1}36.827%{opacity:0}70.818%{opacity:0}70.909%{opacity:1}75.909%{opacity:1}75.918%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-push{0.000%{opacity:1}95.455%{opacity:1}95.464%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-tada{0.000%{opacity:0;scale:.92}95.455%{opacity:0;scale:.92}95.464%{opacity:1}96.727%{scale:1.04}98.182%{scale:1}100.000%{opacity:1;scale:1}}
+@keyframes sc-gab{0%,100%{rotate:0deg}50%{rotate:-3deg}}
+@keyframes sc-sw0{0.000%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:0;opacity:0}20.455%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:.3;opacity:0}21.364%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:1;opacity:1}21.091%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:1}23.818%{translate:0 0;rotate:-10deg;scale:1}52.273%{translate:0 0;rotate:-10deg;scale:1}57.727%{translate:25.184cqw -4.441cqw;rotate:-10deg;scale:1}62.727%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:1}71.364%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:1;opacity:1}72.273%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:1.15;opacity:1}73.545%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:0;opacity:0}100.000%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:0;opacity:0}}
+@keyframes sc-kb0{0.000%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:1;opacity:0}20.455%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:1;opacity:0}21.364%{translate:-23.492cqw 4.142cqw;rotate:-10deg;scale:1;opacity:0}23.818%{translate:0 0;rotate:-10deg;scale:1;opacity:0}23.909%{opacity:1}52.273%{translate:0 0;rotate:-10deg;scale:1}57.727%{translate:25.184cqw -4.441cqw;rotate:-10deg;scale:1}62.727%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:1;opacity:1}100.000%{translate:4.218cqw -15.109cqw;rotate:28deg;scale:1;opacity:1}}
+@keyframes sc-slide0{0.000%{translate:0 0;opacity:1}63.636%{translate:0 0;opacity:1}67.727%{translate:9.635cqw 1.562cqw;opacity:1}67.818%{opacity:0}100.000%{translate:9.635cqw 1.562cqw;opacity:0}}
+@keyframes sc-sw1{0.000%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:0;opacity:0}25.909%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:.3;opacity:0}26.818%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:1;opacity:1}26.545%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:1}29.273%{translate:0 0;rotate:8deg;scale:1}53.636%{translate:0 0;rotate:8deg;scale:1}59.091%{translate:25.324cqw 3.559cqw;rotate:8deg;scale:1}64.091%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:1}71.364%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:1;opacity:1}72.273%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:1.15;opacity:1}73.545%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:0;opacity:0}100.000%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:0;opacity:0}}
+@keyframes sc-kb1{0.000%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:1;opacity:0}25.909%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:1;opacity:0}26.818%{translate:-23.622cqw -3.320cqw;rotate:8deg;scale:1;opacity:0}29.273%{translate:0 0;rotate:8deg;scale:1;opacity:0}29.364%{opacity:1}53.636%{translate:0 0;rotate:8deg;scale:1}59.091%{translate:25.324cqw 3.559cqw;rotate:8deg;scale:1}64.091%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:1;opacity:1}100.000%{translate:7.239cqw -24.380cqw;rotate:28deg;scale:1;opacity:1}}
+@keyframes sc-slide1{0.000%{translate:0 0;opacity:1}65.909%{translate:0 0;opacity:1}70.000%{translate:9.635cqw 1.562cqw;opacity:1}70.091%{opacity:0}100.000%{translate:9.635cqw 1.562cqw;opacity:0}}
+@keyframes sc-sw2{0.000%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:0;opacity:0}31.364%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:.3;opacity:0}32.273%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:1;opacity:1}32.000%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:1}34.727%{translate:0 0;rotate:-4deg;scale:1}55.000%{translate:0 0;rotate:-4deg;scale:1}60.455%{translate:25.511cqw -1.784cqw;rotate:-4deg;scale:1}65.455%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:1}71.364%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:1;opacity:1}72.273%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:1.15;opacity:1}73.545%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:0;opacity:0}100.000%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:0;opacity:0}}
+@keyframes sc-kb2{0.000%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:1;opacity:0}31.364%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:1;opacity:0}32.273%{translate:-23.796cqw 1.664cqw;rotate:-4deg;scale:1;opacity:0}34.727%{translate:0 0;rotate:-4deg;scale:1;opacity:0}34.818%{opacity:1}55.000%{translate:0 0;rotate:-4deg;scale:1}60.455%{translate:25.511cqw -1.784cqw;rotate:-4deg;scale:1}65.455%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:1;opacity:1}100.000%{translate:10.260cqw -32.817cqw;rotate:28deg;scale:1;opacity:1}}
+@keyframes sc-slide2{0.000%{translate:0 0;opacity:1}68.182%{translate:0 0;opacity:1}72.273%{translate:9.635cqw 1.562cqw;opacity:1}72.364%{opacity:0}100.000%{translate:9.635cqw 1.562cqw;opacity:0}}
+@keyframes sc-lid{0.000%{translate:0 0;rotate:0deg}54.091%{translate:0 0;rotate:0deg}55.636%{translate:0 -0.625cqw;rotate:46deg}57.273%{translate:0 -0.312cqw;rotate:38deg}72.455%{translate:0 -0.312cqw;rotate:38deg}73.182%{translate:0 0;rotate:0deg}73.818%{translate:0 -0.417cqw;rotate:-2deg}74.545%{translate:0 0;rotate:0deg}100.000%{translate:0 0;rotate:0deg}}
+@keyframes sc-mouth{0.000%{opacity:0}54.273%{opacity:0}54.364%{opacity:1}73.091%{opacity:1}73.182%{opacity:0}100.000%{opacity:0}}
+@keyframes sc-peek{0.000%{opacity:0}73.182%{opacity:0}73.273%{opacity:1}100.000%{opacity:1}}
+@keyframes sc-lock{0.000%{opacity:0;translate:0 -4.167cqw;rotate:0deg;scale:1}74.545%{opacity:0;translate:0 -4.167cqw}74.636%{opacity:1}75.727%{translate:0 0;rotate:-14deg}76.455%{rotate:9deg}76.818%{rotate:0deg;scale:1}77.364%{scale:1.16}78.273%{scale:1}100.000%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@keyframes sc-poof{0.000%{opacity:0;scale:0}72.273%{opacity:0;scale:0}72.364%{opacity:1;scale:.2}73.727%{scale:1.1;opacity:1}75.909%{scale:.6;opacity:0}100.000%{opacity:0;scale:0}}
+@keyframes sc-fly{0.000%{opacity:0;scale:0;translate:0 0}38.364%{opacity:0;scale:0;translate:0 0}38.455%{opacity:1;scale:.3}43.818%{opacity:1;scale:1;translate:var(--dx) var(--dy)}47.455%{opacity:0;scale:.6;translate:calc(var(--dx) * 1.3) calc(var(--dy) * 1.3)}100.000%{opacity:0;scale:0}}
+@keyframes sc-say{0.000%{scale:0;rotate:-8deg}97.091%{scale:0;rotate:-8deg}99.091%{scale:1.08;rotate:2deg}100.000%{scale:1;rotate:0deg}100.000%{scale:1;rotate:0deg}}
+@keyframes sc-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.25cqw;rotate:-1.2deg}}
+@keyframes sc-pop{0.000%{scale:0}95.909%{scale:0}98.636%{scale:1}100.000%{scale:1}}
+@keyframes sc-coral{0.000%{scale:0}93.091%{scale:0}95.455%{scale:1}100.000%{scale:1}}
+@keyframes sc-jiggle{0%,40%,62%,100%{rotate:0deg}44%{rotate:-12deg}48%{rotate:10deg}52%{rotate:-8deg}56%{rotate:5deg}}
+@keyframes sc-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:25deg}}
+@keyframes sc-bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -.3cqw;rotate:1.5deg}}
+@keyframes sc-nod{0%,100%{rotate:0deg}30%{rotate:-5deg}60%{rotate:3deg}}
+@keyframes sc-sway{0%,100%{rotate:0deg;scale:1}50%{rotate:3deg;scale:1.02}}
+@keyframes sc-breathe{0%,100%{scale:1;rotate:0deg}50%{scale:1.05;rotate:3deg}}
+@keyframes sc-glow{0%,86%{opacity:0}88%,96%{opacity:1}92%{opacity:0}}
+/* scene-sc: end */
 
 /* ---------- where it started ---------- */
 .origin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
