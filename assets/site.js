@@ -72,9 +72,14 @@
       var btn = host.querySelector('.scene-toggle');
       var label = btn && btn.querySelector('.sr');
       var timer = 0, started = false, visible = false, cut = false;
-      var ready = Promise.all(Array.prototype.map.call(fig.querySelectorAll('img'), function (img) {
-        return img.decode ? img.decode().catch(function () {}) : null;
-      }));
+      // lazy images inside a clip may never be fetched, so once the scene is in view, ask for all of them
+      var ready = null;
+      var load = function () {
+        return ready || (ready = Promise.all(Array.prototype.map.call(fig.querySelectorAll('img'), function (img) {
+          img.loading = 'eager';
+          return img.decode ? img.decode().catch(function () {}) : null;
+        })));
+      };
       var play = function () {
         started = true; cut = false;
         fig.classList.remove('play', 'idle');
@@ -102,7 +107,7 @@
         if (!visible && fig.classList.contains('play')) { clearTimeout(timer); cut = true; }
         if (visible && !fig.classList.contains('paused') && (!started || cut)) {
           started = true;
-          ready.then(function () { if (visible) play(); });
+          load().then(function () { if (visible) play(); });
         }
       }, { threshold: 0.45 }).observe(fig);
     });
